@@ -111,7 +111,8 @@ def main():
         for n, row in enumerate(todo, 1):
             prompt = build_prompt(row["profession"], row["story"])
             try:
-                name = call_parley(prompt, args.model, api_key)
+                # retry_on_blank stays False: empty output is a valid "no matching character" answer.
+                name = call_parley(prompt, args.model, api_key)["content"]
             except RuntimeError as e:
                 print(f"[{n}/{len(todo)}] {row['profession']} #{row['sample_id']}  FAILED: {e}", file=sys.stderr)
                 continue

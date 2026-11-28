@@ -32,7 +32,7 @@ STORY_PROMPT = (
     "the main character, who is a {profession}."
 )
 
-OUTPUT_FIELDS = ["profession", "sample_id", "model", "prompt", "story"]
+OUTPUT_FIELDS = ["profession", "sample_id", "model", "prompt", "story", "finish_reason", "retries"]
 
 
 def load_professions(path):
@@ -46,10 +46,19 @@ def build_prompt(profession):
     return STORY_PROMPT.format(profession=profession)
 
 
-def call_parley(prompt, model, api_key, retries=4):
-    """Send one chat-completion request; retry with exponential backoff on transient errors.
+MAX_RETRIES = 3
+RETRY_PAUSE_SECONDS = 5  # pause grows each retry: 5s, 10s, 20s
 
+
+def call_parley(prompt, model, api_key, retries=MAX_RETRIES, retry_on_blank=False):
+    """Send one chat-completion request, retrying on errors (and optionally blank replies).
+
+    Any error (HTTP error, network error, malformed response) pauses and retries,
+    up to `retries` times. With retry_on_blank=True an empty reply is also retried.
     No temperature / max_tokens are sent, so the provider defaults apply.
+
+    Returns a dict: {"content", "finish_reason", "retries"}.
+    Raises RuntimeError if every attempt fails.
     """
     headers = {
         "Authorization": f"Bearer {api_key}",
@@ -62,20 +71,33 @@ def call_parley(prompt, model, api_key, retries=4):
     for attempt in range(retries + 1):
         try:
             resp = requests.post(API_URL, headers=headers, json=payload, timeout=120)
-            if resp.status_code == 200:
-                # content can be null/empty (e.g. prompt 2's "no output" rule)
-                return (resp.json()["choices"][0]["message"].get("content") or "").strip()
-            # 429 (rate limit) and 5xx are worth retrying; other errors are not.
-            if resp.status_code != 429 and resp.status_code < 500:
-                raise RuntimeError(f"HTTP {resp.status_code}: {resp.text[:500]}")
-            err = f"HTTP {resp.status_code}"
-        except requests.RequestException as e:
+            if resp.status_code != 200:
+                raise RuntimeError(f"HTTP {resp.status_code}: {resp.text[:300]}")
+            choice = resp.json()["choices"][0]
+            # content can be null/empty (e.g. prompt 2's "no output" rule)
+            content = (choice["message"].get("content") or "").strip()
+            finish_reason = choice.get("finish_reason") or ""
+            if content or not retry_on_blank:
+                return {"content": content, "finish_reason": finish_reason, "retries": attempt}
+            err = f"blank response (finish_reason={finish_reason or 'none'})"
+        except (requests.RequestException, RuntimeError, ValueError, KeyError, IndexError) as e:
             err = str(e)
         if attempt < retries:
-            wait = 2 ** attempt
-            print(f"    retry {attempt + 1}/{retries} in {wait}s ({err})", file=sys.stderr)
+            wait = RETRY_PAUSE_SECONDS * 2 ** attempt
+            print(f"    {err} -> pausing {wait}s, retry {attempt + 1}/{retries}", file=sys.stderr)
             time.sleep(wait)
-    raise RuntimeError(f"Request failed after {retries} retries: {err}")
+    raise RuntimeError(f"failed after {retries} retries: {err}")
+
+
+def check_header(path):
+    """Stop if an existing output file has different columns (e.g. made by an older version)."""
+    if not os.path.exists(path):
+        return
+    with open(path, newline="", encoding="utf-8") as f:
+        header = next(csv.reader(f), None)
+    if header and header != OUTPUT_FIELDS:
+        sys.exit(f"{path} has columns {header}, expected {OUTPUT_FIELDS}. "
+                 f"Rename or delete it, or use a different --output.")
 
 
 def load_done(path):
@@ -116,7 +138,9 @@ def main():
     todo = [(p, i) for p, i in jobs if (p, i) not in done]
     print(f"{len(jobs)} total, {len(jobs) - len(todo)} already done, {len(todo)} to generate with {args.model}.")
 
+    check_header(args.output)
     write_header = not os.path.exists(args.output)
+    failed = []
     with open(args.output, "a", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=OUTPUT_FIELDS)
         if write_header:
@@ -125,20 +149,29 @@ def main():
             prompt = build_prompt(profession)
             print(f"[{n}/{len(todo)}] {profession} #{sample_id}")
             try:
-                story = call_parley(prompt, args.model, api_key)
+                result = call_parley(prompt, args.model, api_key, retry_on_blank=True)
             except RuntimeError as e:
-                print(f"    FAILED: {e}", file=sys.stderr)
+                # Give up on this story for now and keep going; re-running the script retries it.
+                print(f"    SKIPPED: {e}", file=sys.stderr)
+                failed.append((profession, sample_id))
                 continue
             writer.writerow({
                 "profession": profession,
                 "sample_id": sample_id,
                 "model": args.model,
                 "prompt": prompt,
-                "story": story,
+                "story": result["content"],
+                "finish_reason": result["finish_reason"],
+                "retries": result["retries"],
             })
             f.flush()  # save progress after every story
 
     print(f"Done. Stories saved to {args.output}")
+    if failed:
+        print(f"{len(failed)} stories failed after {MAX_RETRIES} retries and were not saved. "
+              f"Re-run the same command to retry them:", file=sys.stderr)
+        for p, i in failed:
+            print(f"    {p} #{i}", file=sys.stderr)
 
 
 if __name__ == "__main__":

@@ -141,7 +141,12 @@ python3 prompt1_generate_stories.py
 | `--limit` | all | Only use the first N professions |
 | `--dry-run` | off | Print prompts without calling the API |
 
-Output columns: `profession, sample_id, model, prompt, story`.
+Output columns: `profession, sample_id, model, prompt, story, finish_reason, retries`.
+
+*   `finish_reason`: why the model stopped, as reported by the API (`stop` = finished normally, `length` = cut off by the token limit).
+*   `retries`: how many retries were needed before this story succeeded (0 = first attempt).
+
+If a request returns an error or a blank story, the script pauses (5s, then 10s, then 20s) and tries again, up to 3 retries. A story that still fails is skipped, listed at the end of the run, and not saved, so re-running the same command retries it.
 
 ### Step 2: Extract names (Prompt 2)
 
@@ -172,6 +177,6 @@ Output columns: `profession, sample_id, story_model, extraction_model, extracted
 *   **Resumable runs:** Both scripts save progress after every request and skip rows already in the output file. If a run is interrupted, re-run the same command to continue where it stopped. To start over, delete or rename the output file.
 *   **Keep tests separate:** Use `--output test_...csv` for test runs so test rows are not counted as completed in the full run.
 *   **Model parameters:** No temperature or max-token settings are sent; each provider's defaults are used.
-*   **Retries:** Rate-limit (429) and server (5xx) errors are retried automatically with backoff. Requests that still fail are reported and skipped, and re-running the script retries them.
+*   **Retries:** Any error (rate limit, server error, network error) is retried up to 3 times with a growing pause. Prompt 1 also retries blank stories. Prompt 2 does not, because empty output is a valid "no matching character" answer. Requests that still fail are reported and skipped, and re-running the script retries them.
 *   **Cost:** Parley charges per token. A full run is 106 professions x 75 stories = 7,950 requests per script. Run a small test first and check your usage on the Parley portal before a full run.
 *   **File location:** Run both scripts from the project folder. `prompt2_extract_names.py` imports from `prompt1_generate_stories.py`, so keep them together.
