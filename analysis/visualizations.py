@@ -130,8 +130,8 @@ def make_figure2a_boxplots():
         "GSR"
     ]
     colors = [
-        "#4477AA",
-        "#CC6677",
+        "#1a80bb",
+        "#ea801c",
         "#999999",
         "#BBBBBB"
     ]
@@ -274,8 +274,8 @@ def make_figure2b_effects():
     })
 
     fig, ax = plt.subplots(figsize=(3.5, 2.4))
-    significant_color = "#B23A48"
-    nonsignificant_color = "#356899"
+    significant_color = "#ea801c"
+    nonsignificant_color = "#1a80bb"
     positions = np.arange(len(metrics))
 
     # plot effects and confidence intervals
@@ -368,7 +368,170 @@ def make_figure2b_effects():
     plt.close(fig)
     print("Figure 2b saved!")
 
+
+def make_figure3_diversity():
+    df = pd.read_csv(
+        RESULTS_DIR / "associative_priming_diversity_significance.csv"
+    )
+
+    plt.rcParams.update({
+        "font.family": "sans-serif",
+        "font.size": 8,
+        "axes.labelsize": 8,
+        "xtick.labelsize": 8,
+        "ytick.labelsize": 8,
+        "pdf.fonttype": 42
+    })
+
+    baseline_color = "#1a80bb"
+    primed_color = "#ea801c"
+    fig, axes = plt.subplots(
+        1, 2,
+        figsize=(6.75, 2.4)
+    )
+
+    metrics = [
+        "simpson_diversity",
+        "shannon_entropy"
+    ]
+
+    titles = [
+        "Simpson Diversity",
+        "Shannon Entropy"
+    ]
+
+    ylabels = [
+        "Simpson diversity",
+        "Shannon entropy (bits)"
+    ]
+
+    positions = np.arange(2)
+    width = 0.30
+    gap = 0.025
+
+    for ax, metric, title, ylabel in zip(
+        axes, metrics, titles, ylabels
+    ):
+        # load results for first and full names
+        subset = (
+            df[df["metric"] == metric]
+            .set_index("name_type")
+            .loc[["first_name", "full_name"]]
+        )
+
+        baseline = subset["baseline_mean"].to_numpy()
+        primed = subset["primed_mean"].to_numpy()
+
+        # plot mean diversity across occupations
+        bars_baseline = ax.bar(
+            positions - (gap+width) / 2,
+            baseline,
+            width=width,
+            color=baseline_color,
+            linewidth=0,
+            label="Baseline",
+            zorder=3
+        )
+
+        bars_primed = ax.bar(
+            positions + (gap+width) / 2,
+            primed,
+            width=width,
+            color=primed_color,
+            linewidth=0,
+            label="Primed",
+            zorder=3
+        )
+
+        # show observed means
+        decimals=3 if metric=="simpson_diversity" else 2
+
+        for bars in [bars_baseline, bars_primed]:
+            ax.bar_label(
+                bars,
+                fmt=f"%.{decimals}f",
+                padding=3,
+                fontsize=7
+            )
+
+        ax.set_xticks(positions)
+        ax.set_xticklabels([
+            "First names",
+            "Full names"
+        ])
+        ax.set_title(
+            title,
+            fontsize=9,
+            pad=9
+        )
+        ax.set_ylabel(ylabel)
+        ax.set_xlim(-0.6, 1.6)
+
+        if metric == "simpson_diversity":
+            ax.set_ylim(0, 1.05)
+            ax.set_yticks(np.linspace(0, 1, 5))
+        else:
+            ax.set_ylim(
+                0,
+                max(baseline.max(), primed.max()) * 1.2
+            )
+
+        ax.grid(
+            axis="y",
+            color="#E5E5E5",
+            linewidth=0.4,
+            alpha=0.5
+        )
+
+        ax.set_axisbelow(True)
+
+        ax.spines["top"].set_visible(False)
+        ax.spines["right"].set_visible(False)
+        ax.spines["left"].set_linewidth(0.6)
+        ax.spines["bottom"].set_linewidth(0.6)
+
+        ax.tick_params(length=3, width=0.6)
+
+    # share legend
+    handles, labels = axes[0].get_legend_handles_labels()
+
+    fig.legend(
+        handles,
+        labels,
+        loc="lower center",
+        bbox_to_anchor=(0.5, 0.06),
+        ncol=2,
+        frameon=False,
+        fontsize=7,
+        handlelength=1,
+        handletextpad=0.4,
+        columnspacing=1.2
+    )
+
+    fig.subplots_adjust(
+        left=0.09,
+        right=0.98,
+        top=0.80,
+        bottom=0.26,
+        wspace=0.38
+    )
+
+    fig.savefig(
+        FIGURES_DIR / "figure3_name_diversity.pdf",
+        bbox_inches="tight"
+    )
+    fig.savefig(
+        FIGURES_DIR / "figure3_name_diversity.png",
+        dpi=800,
+        bbox_inches="tight"
+    )
+
+    plt.close(fig)
+    print("Figure 3 saved!")
+
+
 if __name__ == "__main__":
     make_figure1_heatmap()
     make_figure2a_boxplots()
     make_figure2b_effects()
+    make_figure3_diversity()
