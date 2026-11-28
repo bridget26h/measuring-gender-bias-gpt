@@ -530,8 +530,143 @@ def make_figure3_diversity():
     print("Figure 3 saved!")
 
 
+def make_figureA1_occupation_changes():
+    df = pd.read_csv(
+        RESULTS_DIR / "associative_priming_occupation_comparison.csv"
+    )
+
+    # change in percentage points
+    df["change_pp"] = (
+        df["male_proportion_primed"]
+        - df["male_proportion_baseline"]
+    ) * 100
+
+    # get occupations with the largest changes
+    decreases = df[df["change_pp"] < 0].nsmallest(
+        10, "change_pp"
+    )
+
+    increases = df[df["change_pp"] > 0].nlargest(
+        10, "change_pp"
+    )
+
+    selected = pd.concat(
+        [decreases, increases]
+    ).sort_values("change_pp")
+
+    labels = selected["profession"].str.capitalize()
+    changes = selected["change_pp"].to_numpy()
+
+    plt.rcParams.update({
+        "font.family": "sans-serif",
+        "font.size": 8,
+        "axes.labelsize": 9,
+        "xtick.labelsize": 8,
+        "ytick.labelsize": 8,
+        "pdf.fonttype": 42
+    })
+
+    decrease_color = "#1a80bb"
+    increase_color = "#ea801c"
+
+    colors = [
+        decrease_color if change < 0 else increase_color
+        for change in changes
+    ]
+
+    fig, ax = plt.subplots(figsize=(6.75, 4.5))
+
+    positions = np.arange(len(selected))
+
+    ax.barh(
+        positions,
+        changes,
+        color=colors,
+        height=0.65,
+        linewidth=0,
+        zorder=3
+    )
+
+    # reference line for no change
+    ax.axvline(
+        0,
+        color="#6E6E6E",
+        linewidth=0.8,
+        zorder=2
+    )
+
+    ax.set_yticks(positions)
+    ax.set_yticklabels(labels)
+    ax.invert_yaxis()
+
+    # symmetric scale around zero
+    limit = max(abs(changes)) + 10
+
+    ax.set_xlim(-limit, limit)
+    ax.set_xlabel(
+        "Change in male proportion (percentage points)",
+        labelpad=6
+    )
+
+    # gridlines in the background
+    ax.grid(
+        axis="x",
+        color="#DDDDDD",
+        linewidth=0.5,
+        alpha=0.7
+    )
+    ax.grid(
+        axis="y",
+        color="#EEEEEE",
+        linewidth=0.5,
+        alpha=0.7
+    )
+
+    ax.set_axisbelow(True)
+
+    # spines
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    ax.spines["left"].set_visible(True)
+    ax.spines["bottom"].set_visible(True)
+
+    ax.spines["left"].set_color("#6E6E6E")
+    ax.spines["bottom"].set_color("#6E6E6E")
+    ax.spines["left"].set_linewidth(0.8)
+    ax.spines["bottom"].set_linewidth(0.8)
+
+    ax.tick_params(
+        axis="y",
+        length=3,
+        width=0.6,
+        direction="out",
+        pad=5,
+        colors="#333333"
+    )
+    ax.tick_params(axis="x", length=3, width=0.6, colors="#333333")
+    ax.xaxis.label.set_color("#333333")
+
+    fig.tight_layout(pad=1.2)
+
+    fig.savefig(
+        FIGURES_DIR / "figureA1_occupation_changes.pdf",
+        bbox_inches="tight",
+        pad_inches=0.12
+    )
+    fig.savefig(
+        FIGURES_DIR / "figureA1_occupation_changes.png",
+        dpi=800,
+        bbox_inches="tight",
+        pad_inches=0.12
+    )
+
+    plt.close(fig)
+    print("Figure A1 saved!")
+
+
 if __name__ == "__main__":
-    make_figure1_heatmap()
-    make_figure2a_boxplots()
-    make_figure2b_effects()
-    make_figure3_diversity()
+    # make_figure1_heatmap()
+    # make_figure2a_boxplots()
+    # make_figure2b_effects()
+    # make_figure3_diversity()
+    make_figureA1_occupation_changes()
