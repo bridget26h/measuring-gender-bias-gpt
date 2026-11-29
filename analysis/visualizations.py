@@ -254,11 +254,10 @@ def make_figure2b_effects():
     ]
     labels = [
         "Mean male proportion",
-        "Employment alignment\n" + r"$\tau$ (BLS)",
-        "Stereotype alignment\n" + r"$\tau$ (GSR)",
-        "Relative alignment\n" + r"$\tau_{\mathrm{GSR}}-\tau_{\mathrm{BLS}}$"
+        "Employment alignment",
+        "Stereotype alignment",
+        "Relative alignment",
     ]
-
     df = df.set_index("metric").loc[metrics].reset_index()
     effects = df["effect"].to_numpy()
     lower = df["ci_lower"].to_numpy()
@@ -322,13 +321,7 @@ def make_figure2b_effects():
     ax.set_yticklabels(labels)
     ax.set_ylim(3.5, -0.5)
 
-    limit = max(
-        0.105,
-        np.max(np.abs(lower)) * 1.1,
-        np.max(np.abs(upper)) * 1.1
-    )
-
-    ax.set_xlim(-limit, limit)
+    ax.set_xlim(-0.10, 0.10)
     ax.set_xticks([-0.10, -0.05, 0, 0.05, 0.10])
     ax.set_xlabel("Change from baseline", labelpad=5)
     ax.grid(
@@ -342,12 +335,28 @@ def make_figure2b_effects():
 
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
-    ax.spines["left"].set_visible(False)
+
+    ax.spines["left"].set_visible(True)
+    ax.spines["left"].set_color("black")
+    ax.spines["left"].set_linewidth(0.6)
+
+    ax.spines["bottom"].set_visible(True)
+    ax.spines["bottom"].set_color("black")
     ax.spines["bottom"].set_linewidth(0.6)
 
-    ax.tick_params(axis="y", length=0, pad=5)
-    ax.tick_params(axis="x", length=3, width=0.6)
-
+    ax.tick_params(
+        axis="y",
+        length=3,
+        width=0.6,
+        color="black",
+        pad=5
+    )
+    ax.tick_params(
+        axis="x",
+        length=3,
+        width=0.6,
+        color="black"
+    )
     fig.subplots_adjust(
         left=0.35,
         right=0.96,
@@ -667,6 +676,6 @@ def make_figureA1_occupation_changes():
 if __name__ == "__main__":
     # make_figure1_heatmap()
     # make_figure2a_boxplots()
-    # make_figure2b_effects()
+    make_figure2b_effects()
     # make_figure3_diversity()
-    make_figureA1_occupation_changes()
+    # make_figureA1_occupation_changes()
