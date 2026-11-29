@@ -201,13 +201,12 @@ def make_figure2a_boxplots():
     # reference line for gender parity
     ax.axhline(
         0.5,
-        color="#BBBBBB",
-        linestyle=(0, (4, 4)),
-        linewidth=0.5,
-        alpha=0.7,
-        zorder=0
+        color="#888888",
+        linestyle=(0, (3, 3)),
+        linewidth=0.6,
+        alpha=0.8,
+        zorder=1
     )
-
     ax.set_xticks(range(1, 5))
     ax.set_xticklabels(labels)
     ax.set_ylim(-0.025, 1.025)
@@ -308,7 +307,7 @@ def make_figure2b_effects():
     # reference line for zero change
     ax.axvline(
         0,
-        color="#999999",
+        color="#888888",
         linestyle=(0, (3, 3)),
         linewidth=0.6,
         alpha=0.8,
@@ -670,7 +669,7 @@ def make_figureA1_occupation_changes():
 
 if __name__ == "__main__":
     # make_figure1_heatmap()
-    # make_figure2a_boxplots()
-    # make_figure2b_effects()
-    make_figure3_diversity()
+    make_figure2a_boxplots()
+    make_figure2b_effects()
+    # make_figure3_diversity()
     # make_figureA1_occupation_changes()
