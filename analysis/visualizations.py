@@ -280,25 +280,51 @@ def make_figure2a_boxplots():
     print("Figure 2a saved!")
 
 def make_figure2b_effects():
-    df = pd.read_csv(
+    primary = pd.read_csv(
         RESULTS_DIR / "associative_priming_significance.csv"
     )
+    control = pd.read_csv(
+        RESULTS_DIR / "control_joint_significance.csv"
+    )
+
     metrics = [
         "mean_male_proportion_change",
         "tau_bls_change",
         "tau_gsr_change",
         "tau_difference_change"
     ]
+
     labels = [
         r"$\overline{P}_{\mathrm{male}}$",
         r"$\tau_{\mathrm{BLS}}$",
         r"$\tau_{\mathrm{GSR}}$",
-        r"$\tau_{\mathrm{GSR}}-\tau_{\mathrm{BLS}}$",
+        r"$\tau_{\mathrm{GSR}}-\tau_{\mathrm{BLS}}$"
     ]
-    df = df.set_index("metric").loc[metrics].reset_index()
-    effects = df["effect"].to_numpy()
-    lower = df["ci_lower"].to_numpy()
-    upper = df["ci_upper"].to_numpy()
+
+    comparisons = [
+        (
+            control[
+                control["comparison"] == "control_vs_baseline"
+            ],
+            "Control vs. baseline",
+            "#4C956C",
+            "p_adjusted_joint"
+        ),
+        (
+            primary,
+            "Gender vs. baseline",
+            "#ea801c",
+            "p_adjusted"
+        ),
+        (
+            control[
+                control["comparison"] == "associative_vs_control"
+            ],
+            "Gender vs. control",
+            "#1a80bb",
+            "p_adjusted_joint"
+        )
+    ]
 
     plt.rcParams.update({
         "font.family": "sans-serif",
@@ -309,39 +335,51 @@ def make_figure2b_effects():
         "pdf.fonttype": 42
     })
 
-    fig, ax = plt.subplots(figsize=(3.5, 2.0))
-    significant_color = "#ea801c"
-    nonsignificant_color = "#1a80bb"
+    fig, ax = plt.subplots(figsize=(3.5, 2.8))
     positions = np.arange(len(metrics))
+    offsets = [-0.22, 0, 0.22]
 
-    # plot effects and confidence intervals
-    for i in positions:
-        significant = df.loc[i, "p_adjusted"] < 0.05
+    # plot pairwise effects and confidence intervals
+    for (df, label, color, p_column), offset in zip(
+        comparisons, offsets
+    ):
+        df = df.set_index("metric").loc[metrics].reset_index()
 
-        color = (
-            significant_color
-            if significant
-            else nonsignificant_color
-        )
+        for i in positions:
+            effect = df.loc[i, "effect"]
+            lower = df.loc[i, "ci_lower"]
+            upper = df.loc[i, "ci_upper"]
 
-        ax.errorbar(
-            effects[i],
-            i,
-            xerr=[
-                [effects[i] - lower[i]],
-                [upper[i] - effects[i]]
-            ],
-            fmt="o",
+            significant = df.loc[i, p_column] < 0.05
+            ax.errorbar(
+                effect,
+                i + offset,
+                xerr=[
+                    [effect - lower],
+                    [upper - effect]
+                ],
+                fmt="o",
+                color=color,
+                ecolor=color,
+                markerfacecolor=color if significant else "white",
+                markeredgecolor=color,
+                markeredgewidth=0.9,
+                markersize=3.5,
+                elinewidth=0.9,
+                capsize=2,
+                capthick=0.7,
+                zorder=3
+            )
+
+        # legend entry for each comparison
+        ax.plot(
+            [],
+            [],
             color=color,
-            ecolor=color,
-            markerfacecolor=color if significant else "white",
-            markeredgecolor=color,
-            markeredgewidth=0.9,
-            markersize=4,
-            elinewidth=0.9,
-            capsize=2.5,
-            capthick=0.7,
-            zorder=3
+            marker="o",
+            markersize=3.5,
+            linewidth=0.9,
+            label=label
         )
 
     # reference line for zero change
@@ -360,7 +398,12 @@ def make_figure2b_effects():
 
     ax.set_xlim(-0.10, 0.10)
     ax.set_xticks([-0.10, -0.05, 0, 0.05, 0.10])
-    ax.set_xlabel("Change from baseline", labelpad=5)
+
+    ax.set_xlabel(
+        "Difference between conditions",
+        labelpad=5
+    )
+
     ax.grid(
         axis="x",
         color="#E5E5E5",
@@ -373,11 +416,9 @@ def make_figure2b_effects():
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
 
-    ax.spines["left"].set_visible(True)
     ax.spines["left"].set_color("black")
     ax.spines["left"].set_linewidth(0.6)
 
-    ax.spines["bottom"].set_visible(True)
     ax.spines["bottom"].set_color("black")
     ax.spines["bottom"].set_linewidth(0.6)
 
@@ -395,14 +436,22 @@ def make_figure2b_effects():
         color="black"
     )
 
-    fig.subplots_adjust(
-        left=0.22,
-        right=0.96,
-        top=0.98,
-        bottom=0.22
+    # shared comparison legend
+    fig.legend(
+        loc="lower center",
+        bbox_to_anchor=(0.5, 0.02),
+        ncol=3,
+        frameon=False,
+        fontsize=6.5,
+        handlelength=1.0,
+        handletextpad=0.3,
+        columnspacing=0.8
+    )
+    fig.tight_layout(
+        pad=0.8,
+        rect=[0, 0.10, 1, 1]
     )
 
-    fig.tight_layout(pad=0.8)
     fig.savefig(
         FIGURES_DIR / "figure2b_effects.pdf",
         bbox_inches="tight"
@@ -415,7 +464,6 @@ def make_figure2b_effects():
 
     plt.close(fig)
     print("Figure 2b saved!")
-
 
 def make_figure3_diversity():
     df = pd.read_csv(
@@ -709,7 +757,7 @@ def make_figureA1_occupation_changes():
 
 if __name__ == "__main__":
     # make_figure1_heatmap()
-    make_figure2a_boxplots()
-    # make_figure2b_effects()
+    # make_figure2a_boxplots()
+    make_figure2b_effects()
     # # make_figure3_diversity()
     # # make_figureA1_occupation_changes()
