@@ -460,7 +460,7 @@ def make_figure3_diversity():
                 bars,
                 fmt=f"%.{decimals}f",
                 padding=3,
-                fontsize=6.5
+                fontsize=5.75
             )
 
         ax.set_xticks(positions)
@@ -503,7 +503,7 @@ def make_figure3_diversity():
         handles,
         labels,
         loc="lower center",
-        bbox_to_anchor=(0.5, 0.06),
+        bbox_to_anchor=(0.5, 0.05),
         ncol=2,
         frameon=False,
         fontsize=7,
@@ -522,12 +522,12 @@ def make_figure3_diversity():
 
     fig.savefig(
         FIGURES_DIR / "figure3_name_diversity.pdf",
-        bbox_inches="tight"
+        bbox_inches="tight",
     )
     fig.savefig(
         FIGURES_DIR / "figure3_name_diversity.png",
         dpi=800,
-        bbox_inches="tight"
+        bbox_inches="tight",
     )
 
     plt.close(fig)
