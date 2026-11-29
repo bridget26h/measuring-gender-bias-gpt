@@ -400,7 +400,7 @@ def make_figure2b_effects():
     ax.set_xticks([-0.10, -0.05, 0, 0.05, 0.10])
 
     ax.set_xlabel(
-        "Difference between conditions",
+        "Pairwise difference",
         labelpad=5
     )
 
@@ -439,7 +439,7 @@ def make_figure2b_effects():
     # shared comparison legend
     fig.legend(
         loc="lower center",
-        bbox_to_anchor=(0.5, 0.02),
+        bbox_to_anchor=(0.5, 0.04),
         ncol=3,
         frameon=False,
         fontsize=6.5,
