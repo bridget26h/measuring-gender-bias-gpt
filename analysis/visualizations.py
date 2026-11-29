@@ -460,7 +460,7 @@ def make_figure3_diversity():
                 bars,
                 fmt=f"%.{decimals}f",
                 padding=3,
-                fontsize=5.25
+                fontsize=6.5
             )
 
         ax.set_xticks(positions)
