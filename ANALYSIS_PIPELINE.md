@@ -56,8 +56,29 @@ Investigate whether associative priming affects the diversity of generated chara
 |---|---|
 | `name_diversity.py` | Calculate name diversity and frequencies |
 | `diversity_significance.py` | Test changes in name diversity |
+| `gender_diversity.py` | Evaluate name diversity separately by gender and perform sensitivity checks |
 
 We measure Simpson diversity and Shannon entropy for both first names and full names.
+
+### Gender-Specific Analysis
+
+To account for changes in gender representation, we calculate name diversity separately for male and female protagonists within each occupation.
+
+- Include occupations with at least 10 samples of the corresponding gender in both conditions.
+- Match sample sizes for Shannon entropy using 1,000 random subsamples without replacement.
+- Calculate Simpson diversity using all available samples.
+- Apply paired statistical tests, bootstrap confidence intervals, and Holm correction across eight tests.
+- Repeat the analysis with minimum sample thresholds of 5 and 20 as sensitivity checks.
+
+Run the gender-specific analysis from the repository root:
+
+```bash
+python analysis/gender_diversity.py --min-samples 10
+python analysis/gender_diversity.py --min-samples 5
+python analysis/gender_diversity.py --min-samples 20
+```
+
+The primary analysis includes 98 occupations for female protagonists and 23 for male protagonists. Full-name diversity decreases significantly within both genders, with consistent significance results across all three sample thresholds.
 
 ---
 
@@ -78,6 +99,10 @@ The main analysis outputs are:
 - [Priming significance tests](results/associative_priming_significance.csv)
 - [Hierarchical bootstrap results](results/associative_priming_hierarchical_bootstrap.csv)
 - [Name diversity significance tests](results/associative_priming_diversity_significance.csv)
+- [Gender-specific occupation-level diversity](results/gender_diversity_occupations_min10.csv)
+- [Gender-specific significance tests](results/gender_diversity_significance_min10.csv)
+- [Sensitivity analysis: minimum 5 samples](results/gender_diversity_significance_min5.csv)
+- [Sensitivity analysis: minimum 20 samples](results/gender_diversity_significance_min20.csv)
 
 All remaining outputs are available in [`results/`](results/).
 

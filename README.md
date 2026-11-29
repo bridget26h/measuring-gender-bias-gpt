@@ -33,8 +33,10 @@ pip install -r requirements.txt
 ## Key Results
 
 - Mean occupational male representation decreases from 21.82% to 15.98% after associative priming.
-- Occupational gender rankings remain descriptively more aligned with societal stereotypes than employment statistics.
+- Occupational gender rankings remain descriptively more aligned with societal stereotypes than employment statistics, but this difference is not statistically significant.
+- Associative priming significantly changes gender representation but does not significantly change occupational alignment.
 - First-name and full-name diversity decrease significantly after priming.
+- Full-name diversity decreases significantly within both genders.
 
 ## References
 
