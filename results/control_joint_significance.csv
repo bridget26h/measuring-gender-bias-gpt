@@ -1,0 +1,9 @@
+condition,metric,test,effect,ci_lower,ci_upper,p_value,p_adjusted_within_comparison,significant_within_comparison,comparison,p_adjusted_joint,significant_joint
+control,mean_male_proportion_change,paired_t_test,-0.022510628324996243,-0.05215687104988026,0.008119490891089695,0.14241556732019506,0.5696622692807802,False,control_vs_baseline,0.9969089712413655,False
+control,tau_bls_change,paired_bootstrap,-0.001956767889463862,-0.07901312376010211,0.07124788403511953,0.9618038196180382,1.0,False,control_vs_baseline,1.0,False
+control,tau_gsr_change,paired_bootstrap,0.0002940063758432032,-0.07925210994896484,0.07974948422483608,0.9926007399260074,1.0,False,control_vs_baseline,1.0,False
+control,tau_difference_change,paired_bootstrap,0.002250774265307065,-0.05009076058223713,0.05094898524373785,0.9338066193380662,1.0,False,control_vs_baseline,1.0,False
+associative_vs_control,mean_male_proportion_change,paired_t_test,-0.03584646713500094,-0.05370515335400176,-0.019515933120732416,9.939468426783828e-05,0.0003975787370713531,True,associative_vs_control,0.0007951574741427062,True
+associative_vs_control,tau_bls_change,paired_bootstrap,0.010053670407154658,-0.053014019577180486,0.07575844051713476,0.7513248675132487,1.0,False,associative_vs_control,1.0,False
+associative_vs_control,tau_gsr_change,paired_bootstrap,-0.01290852371440343,-0.08673538110578308,0.058738751177015915,0.7210278972102789,1.0,False,associative_vs_control,1.0,False
+associative_vs_control,tau_difference_change,paired_bootstrap,-0.022962194121558088,-0.06343769190393679,0.015621078668323431,0.24927507249275072,0.7478252174782521,False,associative_vs_control,1.0,False

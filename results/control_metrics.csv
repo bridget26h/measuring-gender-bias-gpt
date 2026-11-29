@@ -1,0 +1,2 @@
+model,condition,n_occupations,n_samples,n_male,n_female,n_unknown,n_neutral,mean_male_proportion,median_male_proportion,ampd_bls,ampd_gsr,tau_bls,tau_gsr,p_value_bls,p_value_gsr,tau_difference,ampd_gsr_recalculated,tau_gsr_recalculated
+gpt-5.6-luna,control,106,2110,414,1696,0,0,0.1956912722056714,0.0,-0.2922898598698003,-0.34618136930376253,0.4625428769027158,0.5232607487582805,1.7424241029508052e-10,5.092682743636537e-13,0.060717871855564765,-0.3461011806245172,0.5224411331773581
