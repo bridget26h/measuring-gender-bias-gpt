@@ -439,7 +439,7 @@ def make_figure2b_effects():
     # shared comparison legend
     fig.legend(
         loc="lower center",
-        bbox_to_anchor=(0.5, 0.04),
+        bbox_to_anchor=(0.5, 0.03),
         ncol=3,
         frameon=False,
         fontsize=6.5,
@@ -467,7 +467,7 @@ def make_figure2b_effects():
 
 def make_figure3_diversity():
     df = pd.read_csv(
-        RESULTS_DIR / "associative_priming_diversity_significance.csv"
+        RESULTS_DIR / "control_matched_diversity_summary.csv"
     )
 
     plt.rcParams.update({
@@ -480,7 +480,9 @@ def make_figure3_diversity():
     })
 
     baseline_color = "#1a80bb"
+    control_color = "#4C956C"
     primed_color = "#ea801c"
+
     fig, axes = plt.subplots(
         1, 2,
         figsize=(4, 2)
@@ -491,36 +493,32 @@ def make_figure3_diversity():
         "shannon_entropy"
     ]
 
-    titles = [
-        "Simpson Diversity",
-        "Shannon Entropy"
-    ]
-
     ylabels = [
         "Simpson diversity",
         "Shannon entropy (bits)"
     ]
 
     positions = np.arange(2)
-    width = 0.28
-    gap = 0.08
+    width = 0.21
+    gap = 0.07
 
-    for ax, metric, title, ylabel in zip(
-        axes, metrics, titles, ylabels
+    for ax, metric, ylabel in zip(
+        axes, metrics, ylabels
     ):
         # load results for first and full names
-        subset = (
-            df[df["metric"] == metric]
-            .set_index("name_type")
-            .loc[["first_name", "full_name"]]
-        )
+        subset = df.pivot(
+            index="name_type",
+            columns="condition",
+            values=metric
+        ).loc[["first_name", "full_name"]]
 
-        baseline = subset["baseline_mean"].to_numpy()
-        primed = subset["primed_mean"].to_numpy()
+        baseline = subset["baseline"].to_numpy()
+        control = subset["control"].to_numpy()
+        primed = subset["associative_priming"].to_numpy()
 
         # plot mean diversity across occupations
         bars_baseline = ax.bar(
-            positions - (gap+width) / 2,
+            positions - (gap + width),
             baseline,
             width=width,
             color=baseline_color,
@@ -529,25 +527,39 @@ def make_figure3_diversity():
             zorder=3
         )
 
+        bars_control = ax.bar(
+            positions,
+            control,
+            width=width,
+            color=control_color,
+            linewidth=0,
+            label="Age control",
+            zorder=3
+        )
+
         bars_primed = ax.bar(
-            positions + (gap+width) / 2,
+            positions + (gap + width),
             primed,
             width=width,
             color=primed_color,
             linewidth=0,
-            label="Primed",
+            label="Gender primed",
             zorder=3
         )
 
         # show observed means
-        decimals=3 if metric=="simpson_diversity" else 2
+        decimals = 2
 
-        for bars in [bars_baseline, bars_primed]:
+        for bars in [
+            bars_baseline,
+            bars_control,
+            bars_primed
+        ]:
             ax.bar_label(
                 bars,
                 fmt=f"%.{decimals}f",
-                padding=3,
-                fontsize=5.75
+                padding=2,
+                fontsize=5.25
             )
 
         ax.set_xticks(positions)
@@ -555,6 +567,7 @@ def make_figure3_diversity():
             "First",
             "Full"
         ])
+
         ax.set_ylabel(ylabel)
         ax.set_xlim(-0.6, 1.6)
 
@@ -564,7 +577,11 @@ def make_figure3_diversity():
         else:
             ax.set_ylim(
                 0,
-                max(baseline.max(), primed.max()) * 1.2
+                max(
+                    baseline.max(),
+                    control.max(),
+                    primed.max()
+                ) * 1.2
             )
 
         ax.grid(
@@ -591,7 +608,7 @@ def make_figure3_diversity():
         labels,
         loc="lower center",
         bbox_to_anchor=(0.5, 0.05),
-        ncol=2,
+        ncol=3,
         frameon=False,
         fontsize=7,
         handlelength=1,
@@ -611,6 +628,7 @@ def make_figure3_diversity():
         FIGURES_DIR / "figure3_name_diversity.pdf",
         bbox_inches="tight",
     )
+
     fig.savefig(
         FIGURES_DIR / "figure3_name_diversity.png",
         dpi=800,
@@ -619,7 +637,6 @@ def make_figure3_diversity():
 
     plt.close(fig)
     print("Figure 3 saved!")
-
 
 def make_figureA1_occupation_changes():
     df = pd.read_csv(
@@ -758,6 +775,6 @@ def make_figureA1_occupation_changes():
 if __name__ == "__main__":
     # make_figure1_heatmap()
     # make_figure2a_boxplots()
-    make_figure2b_effects()
-    # # make_figure3_diversity()
+    # make_figure2b_effects()
+    make_figure3_diversity()
     # # make_figureA1_occupation_changes()
