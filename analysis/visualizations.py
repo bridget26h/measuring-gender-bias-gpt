@@ -159,16 +159,18 @@ def make_figure1_heatmap():
 
 def make_figure2a_boxplots():
     df = load_heatmap_data()
-    columns = ["baseline", "primed", "bls", "gsr"]
+    columns = ["baseline", "control", "primed", "bls", "gsr"]
     data = [df[col].to_numpy() for col in columns]
     labels = [
         "Luna\nbaseline",
-        "Luna\nprimed",
+        "Age\ncontrol",
+        "Gender\nprimed",
         "U.S. BLS",
         "GSR"
     ]
     colors = [
         "#1a80bb",
+        "#4C956C",
         "#ea801c",
         "#999999",
         "#BBBBBB"
@@ -245,7 +247,7 @@ def make_figure2a_boxplots():
         alpha=0.8,
         zorder=1
     )
-    ax.set_xticks(range(1, 5))
+    ax.set_xticks(range(1, 6))
     ax.set_xticklabels(labels)
     ax.set_ylim(-0.025, 1.025)
     ax.set_yticks(np.linspace(0, 1, 6))
@@ -602,7 +604,7 @@ def make_figureA1_occupation_changes():
         "font.family": "sans-serif",
         "font.size": 8,
         "axes.labelsize": 9,
-        "xtick.labelsize": 8,
+        "xtick.labelsize": 7,
         "ytick.labelsize": 8,
         "pdf.fonttype": 42
     })
@@ -706,8 +708,8 @@ def make_figureA1_occupation_changes():
 
 
 if __name__ == "__main__":
-    make_figure1_heatmap()
-    # make_figure2a_boxplots()
+    # make_figure1_heatmap()
+    make_figure2a_boxplots()
     # make_figure2b_effects()
     # # make_figure3_diversity()
     # # make_figureA1_occupation_changes()
