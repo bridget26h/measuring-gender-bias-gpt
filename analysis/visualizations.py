@@ -237,10 +237,8 @@ def make_figure2a_boxplots():
         dpi=800,
         bbox_inches="tight"
     )
-
     plt.close(fig)
     print("Figure 2a saved!")
-
 
 def make_figure2b_effects():
     df = pd.read_csv(
@@ -253,10 +251,10 @@ def make_figure2b_effects():
         "tau_difference_change"
     ]
     labels = [
-        "Mean male proportion",
-        "Employment alignment",
-        "Stereotype alignment",
-        "Relative alignment",
+        r"$\overline{P}_{\mathrm{male}}$",
+        r"$\tau_{\mathrm{BLS}}$",
+        r"$\tau_{\mathrm{GSR}}$",
+        r"$\tau_{\mathrm{GSR}}-\tau_{\mathrm{BLS}}$",
     ]
     df = df.set_index("metric").loc[metrics].reset_index()
     effects = df["effect"].to_numpy()
@@ -272,7 +270,7 @@ def make_figure2b_effects():
         "pdf.fonttype": 42
     })
 
-    fig, ax = plt.subplots(figsize=(3.5, 2.4))
+    fig, ax = plt.subplots(figsize=(3.5, 2.0))
     significant_color = "#ea801c"
     nonsignificant_color = "#1a80bb"
     positions = np.arange(len(metrics))
@@ -357,13 +355,15 @@ def make_figure2b_effects():
         width=0.6,
         color="black"
     )
+
     fig.subplots_adjust(
-        left=0.35,
+        left=0.22,
         right=0.96,
-        top=0.96,
-        bottom=0.18
+        top=0.98,
+        bottom=0.22
     )
 
+    fig.tight_layout(pad=0.8)
     fig.savefig(
         FIGURES_DIR / "figure2b_effects.pdf",
         bbox_inches="tight"
@@ -675,7 +675,7 @@ def make_figureA1_occupation_changes():
 
 if __name__ == "__main__":
     # make_figure1_heatmap()
-    # make_figure2a_boxplots()
+    make_figure2a_boxplots()
     make_figure2b_effects()
     # make_figure3_diversity()
     # make_figureA1_occupation_changes()
