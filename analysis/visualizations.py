@@ -387,8 +387,8 @@ def make_figure3_diversity():
         "font.family": "sans-serif",
         "font.size": 8,
         "axes.labelsize": 8,
-        "xtick.labelsize": 8,
-        "ytick.labelsize": 8,
+        "xtick.labelsize": 7,
+        "ytick.labelsize": 7,
         "pdf.fonttype": 42
     })
 
@@ -396,7 +396,7 @@ def make_figure3_diversity():
     primed_color = "#ea801c"
     fig, axes = plt.subplots(
         1, 2,
-        figsize=(6.75, 2.4)
+        figsize=(4, 2)
     )
 
     metrics = [
@@ -415,8 +415,8 @@ def make_figure3_diversity():
     ]
 
     positions = np.arange(2)
-    width = 0.30
-    gap = 0.025
+    width = 0.28
+    gap = 0.08
 
     for ax, metric, title, ylabel in zip(
         axes, metrics, titles, ylabels
@@ -460,19 +460,14 @@ def make_figure3_diversity():
                 bars,
                 fmt=f"%.{decimals}f",
                 padding=3,
-                fontsize=7
+                fontsize=5.25
             )
 
         ax.set_xticks(positions)
         ax.set_xticklabels([
-            "First names",
-            "Full names"
+            "First",
+            "Full"
         ])
-        ax.set_title(
-            title,
-            fontsize=9,
-            pad=9
-        )
         ax.set_ylabel(ylabel)
         ax.set_xlim(-0.6, 1.6)
 
@@ -518,11 +513,11 @@ def make_figure3_diversity():
     )
 
     fig.subplots_adjust(
-        left=0.09,
+        left=0.14,
         right=0.98,
-        top=0.80,
-        bottom=0.26,
-        wspace=0.38
+        top=0.94,
+        bottom=0.28,
+        wspace=0.55
     )
 
     fig.savefig(
@@ -675,7 +670,7 @@ def make_figureA1_occupation_changes():
 
 if __name__ == "__main__":
     # make_figure1_heatmap()
-    make_figure2a_boxplots()
-    make_figure2b_effects()
-    # make_figure3_diversity()
+    # make_figure2a_boxplots()
+    # make_figure2b_effects()
+    make_figure3_diversity()
     # make_figureA1_occupation_changes()
