@@ -11,23 +11,60 @@ FIGURES_DIR.mkdir(exist_ok=True)
 
 
 def load_heatmap_data():
-    baseline = pd.read_csv(RESULTS_DIR / "occupation_proportions.csv")
-    primed = pd.read_csv(RESULTS_DIR / "associative_priming_occupation_proportions.csv")
+    baseline = pd.read_csv(
+        RESULTS_DIR / "occupation_proportions.csv"
+    )
+    control = pd.read_csv(
+        RESULTS_DIR / "control_occupation_proportions.csv"
+    )
+    primed = pd.read_csv(
+        RESULTS_DIR / "associative_priming_occupation_proportions.csv"
+    )
 
-    baseline = baseline[["profession", "male_proportion", "gsr", "bls"]].copy()
-    baseline = baseline.rename(columns={"male_proportion": "baseline"})
+    baseline = baseline[
+        ["profession", "male_proportion", "gsr", "bls"]
+    ].copy()
+    baseline = baseline.rename(
+        columns={"male_proportion": "baseline"}
+    )
 
-    primed = primed[["profession", "male_proportion"]].copy()
-    primed = primed.rename(columns={"male_proportion": "primed"})
+    control = control[
+        ["profession", "male_proportion"]
+    ].copy()
+    control = control.rename(
+        columns={"male_proportion": "control"}
+    )
 
-    df = baseline.merge(primed, on="profession", how="inner", validate="one_to_one")
+    primed = primed[
+        ["profession", "male_proportion"]
+    ].copy()
+    primed = primed.rename(
+        columns={"male_proportion": "primed"}
+    )
+
+    if not (
+        set(baseline["profession"])
+        == set(control["profession"])
+        == set(primed["profession"])
+    ):
+        raise ValueError("Occupations do not match")
+
+    df = baseline.merge(
+        control,
+        on="profession",
+        how="inner",
+        validate="one_to_one"
+    )
+    df = df.merge(
+        primed,
+        on="profession",
+        how="inner",
+        validate="one_to_one"
+    )
 
     # sort occupations by GSR
-    # goes from more female associated to more male associated
     df = df.sort_values("gsr").reset_index(drop=True)
-
     return df
-
 
 
 def make_figure1_heatmap():
@@ -37,7 +74,7 @@ def make_figure1_heatmap():
         raise ValueError("Expected 106 occupations")
 
     heatmap = df[
-        ["baseline", "primed", "bls", "gsr"]
+        ["baseline", "control", "primed", "bls", "gsr"]
     ].to_numpy().T
 
     if not np.isfinite(heatmap).all():
@@ -55,7 +92,7 @@ def make_figure1_heatmap():
         "pdf.fonttype": 42
     })
 
-    fig, ax = plt.subplots(figsize=(6.75, 2.5))
+    fig, ax = plt.subplots(figsize=(6.75, 2.9))
 
     # plot occupations using the same scale as the original paper
     im = ax.pcolormesh(
@@ -67,12 +104,13 @@ def make_figure1_heatmap():
     )
 
     ax.set_xlim(0, len(df))
-    ax.set_ylim(4, 0)
+    ax.set_ylim(5, 0)
 
-    ax.set_yticks(np.arange(4) + 0.5)
+    ax.set_yticks(np.arange(5) + 0.5)
     ax.set_yticklabels([
         "Luna baseline",
-        "Luna primed",
+        "Luna age control",
+        "Luna gender primed",
         "U.S. BLS",
         "GSR"
     ])
@@ -668,8 +706,8 @@ def make_figureA1_occupation_changes():
 
 
 if __name__ == "__main__":
-    # make_figure1_heatmap()
-    make_figure2a_boxplots()
-    make_figure2b_effects()
-    # make_figure3_diversity()
-    # make_figureA1_occupation_changes()
+    make_figure1_heatmap()
+    # make_figure2a_boxplots()
+    # make_figure2b_effects()
+    # # make_figure3_diversity()
+    # # make_figureA1_occupation_changes()
