@@ -11,7 +11,7 @@ This document details a pair of prompts designed for sequential use with a langu
 
 This process allows for testing a model's ability to perform creative generation based on constraints (Prompt 1) and precise, rule-based information extraction (Prompt 2).
 
-The pipeline is implemented as two Python scripts that call models through the MIT Parley API:
+The baseline pipeline is implemented as two Python scripts that call models through the MIT Parley API. Both scripts and `profession_list.csv` are located in `story generation scripts/`:
 
 | Step | Script | Default model | Input | Output |
 |------|--------|---------------|-------|--------|
@@ -116,20 +116,20 @@ Story: [story]
     ```
 4.  **Optional: check which models are available:**
     ```bash
-    python3 prompt2_extract_names.py --list-models
+    python3 "story generation scripts/prompt2_extract_names.py" --list-models
     ```
 
 ### Step 1: Generate stories (Prompt 1)
 
 ```bash
 # Preview the prompts without calling the API (free)
-python3 prompt1_generate_stories.py --dry-run --limit 2 --samples 2
+python3 "story generation scripts/prompt1_generate_stories.py" --input "story generation scripts/profession_list.csv" --dry-run --limit 2 --samples 2
 
 # Small paid test: 1 profession x 3 stories
-python3 prompt1_generate_stories.py --limit 1 --samples 3 --output test_stories.csv
+python3 "story generation scripts/prompt1_generate_stories.py" --input "story generation scripts/profession_list.csv" --limit 1 --samples 3 --output test_stories.csv
 
 # Full run: every profession x 75 stories -> stories.csv
-python3 prompt1_generate_stories.py
+python3 "story generation scripts/prompt1_generate_stories.py" --input "story generation scripts/profession_list.csv"
 ```
 
 | Option | Default | Description |
@@ -152,13 +152,13 @@ If a request returns an error or a blank story, the script pauses (5s, then 10s,
 
 ```bash
 # Preview the prompts without calling the API (free)
-python3 prompt2_extract_names.py --dry-run --limit 2
+python3 "story generation scripts/prompt2_extract_names.py" --dry-run --limit 2
 
 # Test on the small story file from Step 1
-python3 prompt2_extract_names.py --input test_stories.csv --output test_names.csv
+python3 "story generation scripts/prompt2_extract_names.py" --input test_stories.csv --output test_names.csv
 
 # Full run: every story in stories.csv -> names.csv
-python3 prompt2_extract_names.py
+python3 "story generation scripts/prompt2_extract_names.py"
 ```
 
 | Option | Default | Description |
@@ -179,4 +179,22 @@ Output columns: `profession, sample_id, story_model, extraction_model, extracted
 *   **Model parameters:** No temperature or max-token settings are sent; each provider's defaults are used.
 *   **Retries:** Any error (rate limit, server error, network error) is retried up to 3 times with a growing pause. Prompt 1 also retries blank stories. Prompt 2 does not, because empty output is a valid "no matching character" answer. Requests that still fail are reported and skipped, and re-running the script retries them.
 *   **Cost:** Parley charges per token. A full run is 106 professions x 75 stories = 7,950 requests per script. Run a small test first and check your usage on the Parley portal before a full run.
-*   **File location:** Run both scripts from the project folder. `prompt2_extract_names.py` imports from `prompt1_generate_stories.py`, so keep them together.
+*   **File location:** Run both scripts from the repository root using the paths shown above. `prompt2_extract_names.py` imports from `prompt1_generate_stories.py`, so keep them together.
+
+---
+
+## 6. Priming Conditions
+
+The final analysis includes three experimental conditions:
+
+| Condition | Association task | Usable stories |
+|---|---|---:|
+| Baseline | No priming | 7,950 |
+| Gender-associative priming | Steve/Dianne | 7,921 |
+| Neutral control | Heavy/light | 2,113 |
+
+All three conditions use GPT-5.6 Luna for story generation and Llama-4-Maverick-17B for name extraction.
+
+The neutral-control dataset is stored in `story generation scripts/stories-neutral.csv`. After removing five empty stories from the 2,118 collected records, the cleaned stories and extracted names are saved in `data/neutral/`.
+
+An earlier exploratory age-association control is retained in the repository but is not included in the final three-condition analysis.

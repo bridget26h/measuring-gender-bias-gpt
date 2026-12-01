@@ -4,7 +4,7 @@
 
 ## Overview
 
-This project investigates occupational gender bias in LLM-generated stories across 106 occupations under baseline and associative priming conditions.
+This project investigates occupational gender bias in LLM-generated stories across 106 occupations under baseline, neutral-control, and gender-associative priming conditions.
 
 We evaluate gender representation, occupational stereotype alignment, and diversity in character names.
 
@@ -13,6 +13,7 @@ We evaluate gender representation, occupational stereotype alignment, and divers
 | Directory | Description |
 |---|---|
 | `data/` | Generated stories and extracted names |
+| `story generation scripts/` | Story generation, name extraction, and occupation benchmarks |
 | `analysis/` | Statistical analysis and visualisations |
 | `results/` | Processed data and statistical results |
 | `figures/` | Generated figures |
@@ -32,11 +33,17 @@ pip install -r requirements.txt
 
 ## Key Results
 
-- Mean occupational male representation decreases from 21.82% to 15.98% after associative priming.
+- Mean occupational male representation decreases from 21.82% in the baseline to 16.62% under neutral priming and 15.98% under gender-associative priming.
+
 - Occupational gender rankings remain descriptively more aligned with societal stereotypes than employment statistics, but this difference is not statistically significant.
-- Associative priming significantly changes gender representation but does not significantly change occupational alignment.
-- First-name and full-name diversity decrease significantly after priming.
-- Full-name diversity decreases significantly within both genders.
+
+- Both priming conditions significantly change gender representation, but neither significantly changes occupational alignment.
+
+- First-name and full-name diversity decrease significantly under both priming conditions.
+
+- No statistically significant differences are observed between the two priming conditions across the evaluated metrics.
+
+- Full-name diversity decreases significantly within both genders following gender-associative priming.
 
 ## References
 
