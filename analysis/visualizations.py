@@ -15,7 +15,7 @@ def load_heatmap_data():
         RESULTS_DIR / "occupation_proportions.csv"
     )
     control = pd.read_csv(
-        RESULTS_DIR / "control_occupation_proportions.csv"
+        RESULTS_DIR / "neutral_occupation_proportions.csv"
     )
     primed = pd.read_csv(
         RESULTS_DIR / "associative_priming_occupation_proportions.csv"
@@ -109,7 +109,7 @@ def make_figure1_heatmap():
     ax.set_yticks(np.arange(5) + 0.5)
     ax.set_yticklabels([
         "Luna baseline",
-        "Luna age control",
+        "Luna neutral control",
         "Luna gender primed",
         "U.S. BLS",
         "GSR"
@@ -163,7 +163,7 @@ def make_figure2a_boxplots():
     data = [df[col].to_numpy() for col in columns]
     labels = [
         "Luna\nbaseline",
-        "Age\ncontrol",
+        "Neutral\ncontrol",
         "Gender\nprimed",
         "U.S. BLS",
         "GSR"
@@ -284,7 +284,7 @@ def make_figure2b_effects():
         RESULTS_DIR / "associative_priming_significance.csv"
     )
     control = pd.read_csv(
-        RESULTS_DIR / "control_joint_significance.csv"
+        RESULTS_DIR / "neutral_joint_significance.csv"
     )
 
     metrics = [
@@ -304,7 +304,7 @@ def make_figure2b_effects():
     comparisons = [
         (
             control[
-                control["comparison"] == "control_vs_baseline"
+                control["comparison"] == "neutral_vs_baseline"
             ],
             "Control vs. baseline",
             "#4C956C",
@@ -318,7 +318,7 @@ def make_figure2b_effects():
         ),
         (
             control[
-                control["comparison"] == "associative_vs_control"
+                control["comparison"] == "associative_vs_neutral"
             ],
             "Gender vs. control",
             "#1a80bb",
@@ -396,8 +396,8 @@ def make_figure2b_effects():
     ax.set_yticklabels(labels)
     ax.set_ylim(3.5, -0.5)
 
-    ax.set_xlim(-0.10, 0.10)
-    ax.set_xticks([-0.10, -0.05, 0, 0.05, 0.10])
+    ax.set_xlim(-0.20, 0.20)
+    ax.set_xticks([-0.20, -0.10, 0, 0.10, 0.20])
 
     ax.set_xlabel(
         "Pairwise difference",
@@ -467,7 +467,7 @@ def make_figure2b_effects():
 
 def make_figure3_diversity():
     df = pd.read_csv(
-        RESULTS_DIR / "control_matched_diversity_summary.csv"
+        RESULTS_DIR / "neutral_matched_diversity_summary.csv"
     )
 
     plt.rcParams.update({
@@ -485,7 +485,7 @@ def make_figure3_diversity():
 
     fig, axes = plt.subplots(
         1, 2,
-        figsize=(4, 2)
+        figsize=(4.5, 2)
     )
 
     metrics = [
@@ -499,8 +499,8 @@ def make_figure3_diversity():
     ]
 
     positions = np.arange(2)
-    width = 0.21
-    gap = 0.07
+    width = 0.19
+    gap = 0.12
 
     for ax, metric, ylabel in zip(
         axes, metrics, ylabels
@@ -513,7 +513,7 @@ def make_figure3_diversity():
         ).loc[["first_name", "full_name"]]
 
         baseline = subset["baseline"].to_numpy()
-        control = subset["control"].to_numpy()
+        control = subset["neutral"].to_numpy()
         primed = subset["associative_priming"].to_numpy()
 
         # plot mean diversity across occupations
@@ -533,7 +533,7 @@ def make_figure3_diversity():
             width=width,
             color=control_color,
             linewidth=0,
-            label="Age control",
+            label="Neutral control",
             zorder=3
         )
 
