@@ -1,0 +1,3 @@
+condition,name_type,n_samples,n_unique,unique_ratio,most_common_name,most_common_count,most_common_proportion,shannon_entropy,simpson_diversity
+neutral,first_name,2113,37,0.017510648367250355,mara,814,0.3852342640795078,3.054416145347479,0.8025063997762767
+neutral,full_name,2113,288,0.1362991008045433,mara elise vey,190,0.08991954566966398,6.217020426006496,0.9719557142652268

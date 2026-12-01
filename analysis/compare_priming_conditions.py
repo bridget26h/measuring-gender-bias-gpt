@@ -8,7 +8,7 @@ RESULTS_DIR = ROOT / "results"
 
 def main():
     control = pd.read_csv(
-        RESULTS_DIR / "control_occupation_proportions.csv"
+        RESULTS_DIR / "neutral_occupation_proportions.csv"
     )
     associative = pd.read_csv(
         RESULTS_DIR / "associative_priming_occupation_proportions.csv"
@@ -35,7 +35,7 @@ def main():
     )
 
     merged.to_csv(
-        RESULTS_DIR / "associative_vs_control_occupation_comparison.csv",
+        RESULTS_DIR / "associative_vs_neutral_occupation_comparison.csv",
         index=False
     )
 

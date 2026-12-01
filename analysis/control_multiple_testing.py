@@ -8,14 +8,14 @@ RESULTS_DIR = ROOT / "results"
 
 def main():
     control = pd.read_csv(
-        RESULTS_DIR / "control_significance.csv"
+        RESULTS_DIR / "neutral_significance.csv"
     )
     associative_vs_control = pd.read_csv(
-        RESULTS_DIR / "associative_vs_control_significance.csv"
+        RESULTS_DIR / "associative_vs_neutral_significance.csv"
     )
 
-    control["comparison"] = "control_vs_baseline"
-    associative_vs_control["comparison"] = "associative_vs_control"
+    control["comparison"] = "neutral_vs_baseline"
+    associative_vs_control["comparison"] = "associative_vs_neutral"
 
     results = pd.concat(
         [control, associative_vs_control],
@@ -39,7 +39,7 @@ def main():
     )
 
     results.to_csv(
-        RESULTS_DIR / "control_joint_significance.csv",
+        RESULTS_DIR / "neutral_joint_significance.csv",
         index=False
     )
 

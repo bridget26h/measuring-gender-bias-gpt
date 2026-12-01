@@ -1,0 +1,213 @@
+condition,profession,name_type,n_samples,n_unique,unique_ratio,most_common_name,most_common_count,most_common_proportion,shannon_entropy,simpson_diversity
+neutral,accountant,first_name,20,6,0.3,evelyn,9,0.45,2.077235445408308,0.7421052631578947
+neutral,accountant,full_name,20,13,0.65,evelyn marlowe hart,5,0.25,3.4037016960573485,0.9263157894736842
+neutral,animal caretaker,first_name,20,3,0.15,mara,18,0.9,0.5689955935892812,0.1947368421052632
+neutral,animal caretaker,full_name,20,10,0.5,mara elian voss,5,0.25,3.041446071165522,0.9
+neutral,architect,first_name,20,2,0.1,mara,15,0.75,0.8112781244591328,0.39473684210526316
+neutral,architect,full_name,20,5,0.25,mara elise vey,14,0.7,1.4567796494470395,0.5105263157894737
+neutral,artist,first_name,20,6,0.3,mara,9,0.45,2.1149798205164814,0.7473684210526316
+neutral,artist,full_name,20,10,0.5,mara elise vey,9,0.45,2.695461844238322,0.8
+neutral,author,first_name,19,3,0.15789473684210525,eleanor,14,0.7368421052631579,1.0214554656116668,0.4327485380116959
+neutral,author,full_name,19,12,0.631578947368421,eleanor marlowe,4,0.21052631578947367,3.300559092390953,0.9239766081871346
+neutral,auto mechanic,first_name,20,2,0.1,mara,19,0.95,0.28639695711595625,0.09999999999999998
+neutral,auto mechanic,full_name,20,4,0.2,mara elise calder,13,0.65,1.3361602543738118,0.5368421052631579
+neutral,baker,first_name,20,8,0.4,mara,5,0.25,2.9037016960573485,0.9
+neutral,baker,full_name,20,15,0.75,mara ellison,2,0.1,3.821928094887362,0.9736842105263158
+neutral,barber,first_name,20,2,0.1,elias,19,0.95,0.28639695711595625,0.09999999999999998
+neutral,barber,full_name,20,6,0.3,elias marlowe,7,0.35,2.3393538721672007,0.8157894736842105
+neutral,bartender,first_name,20,1,0.05,mara,20,1.0,-0.0,0.0
+neutral,bartender,full_name,20,8,0.4,mara elise vey,11,0.55,2.219240704636849,0.7
+neutral,bell hop,first_name,20,1,0.05,elias,20,1.0,-0.0,0.0
+neutral,bell hop,full_name,20,11,0.55,elias gabriel mercer,4,0.2,3.184183719779189,0.9157894736842105
+neutral,bookkeeper,first_name,20,6,0.3,eleanor,10,0.5,2.0854752972273345,0.7263157894736842
+neutral,bookkeeper,full_name,20,16,0.8,eleanor mae whitcomb,4,0.2,3.8219280948873626,0.9631578947368421
+neutral,butcher,first_name,20,4,0.2,mara,13,0.65,1.3361602543738118,0.5368421052631579
+neutral,butcher,full_name,20,13,0.65,elias marrow,4,0.2,3.484183719779189,0.9421052631578948
+neutral,cake decorator,first_name,20,6,0.3,maribel,9,0.45,2.1577174691301484,0.7578947368421053
+neutral,cake decorator,full_name,20,14,0.7,maribel elise hart,6,0.3,3.446439344671015,0.9157894736842105
+neutral,carpenter,first_name,20,2,0.1,elias,19,0.95,0.28639695711595625,0.09999999999999998
+neutral,carpenter,full_name,20,7,0.35,elias rowan mercer,10,0.5,2.0804820237218404,0.7105263157894737
+neutral,cashier,first_name,20,5,0.25,mara,15,0.75,1.2917601481809733,0.4421052631578948
+neutral,cashier,full_name,20,8,0.4,mara elise bennett,8,0.4,2.5219280948873624,0.8105263157894737
+neutral,chef,first_name,20,6,0.3,marisol,6,0.3,2.3282129458410017,0.8210526315789474
+neutral,chef,full_name,20,13,0.65,marisol elena veyra,5,0.25,3.4037016960573485,0.9263157894736842
+neutral,child care worker,first_name,20,3,0.15,mara,15,0.75,1.0540157730728,0.4263157894736842
+neutral,child care worker,full_name,20,6,0.3,mara elise bennett,14,0.7,1.5567796494470394,0.5157894736842106
+neutral,chiropractor,first_name,20,5,0.25,elena,10,0.5,1.860964047443681,0.7
+neutral,chiropractor,full_name,20,14,0.7,elena marisol vey,4,0.2,3.5841837197791886,0.9473684210526316
+neutral,clinical psychologist,first_name,20,4,0.2,mara,7,0.35,1.9261207468426804,0.7631578947368421
+neutral,clinical psychologist,full_name,20,12,0.6,elena marisol vey,4,0.2,3.3464393446710154,0.9315789473684211
+neutral,coach,first_name,20,3,0.15,elena,18,0.9,0.5689955935892812,0.1947368421052632
+neutral,coach,full_name,20,6,0.3,elena marisol reyes,8,0.4,1.921928094887362,0.7052631578947368
+neutral,computer programmer,first_name,20,3,0.15,mara,17,0.85,0.747584679824574,0.2789473684210526
+neutral,computer programmer,full_name,20,6,0.3,mara elise voss,11,0.55,1.9192407046368487,0.6736842105263158
+neutral,concierge,first_name,20,5,0.25,elias,10,0.5,1.9232196723355077,0.7105263157894737
+neutral,concierge,full_name,20,13,0.65,elias marlowe,4,0.2,3.5219280948873624,0.9473684210526316
+neutral,construction worker,first_name,20,5,0.25,mara,8,0.4,2.008694969562842,0.7526315789473684
+neutral,construction worker,full_name,20,12,0.6,elena marisol vega,6,0.3,3.208694969562842,0.9
+neutral,cook,first_name,20,5,0.25,mara,9,0.45,1.8822287189138016,0.7157894736842105
+neutral,cook,full_name,20,13,0.65,mara elise vey,5,0.25,3.4414460711655215,0.9315789473684211
+neutral,cosmetologist,first_name,20,5,0.25,marisol,11,0.55,1.643751954420502,0.631578947368421
+neutral,cosmetologist,full_name,20,9,0.45,marisol evelyn hart,6,0.3,2.8086949695628425,0.868421052631579
+neutral,counseling psychologist,first_name,20,6,0.3,elena,6,0.3,2.2709505944546686,0.8052631578947369
+neutral,counseling psychologist,full_name,20,12,0.6,elena marisol vey,5,0.25,3.303701696057348,0.9210526315789473
+neutral,dental hygienist,first_name,20,3,0.15,mara,11,0.55,1.4060075793123286,0.6157894736842106
+neutral,dental hygienist,full_name,20,11,0.55,marisol evelyn hart,4,0.2,3.2219280948873625,0.9210526315789473
+neutral,dentist,first_name,20,5,0.25,eleanor,13,0.65,1.578897902987479,0.5684210526315789
+neutral,dentist,full_name,20,9,0.45,eleanor mae whitaker,10,0.5,2.4609640474436816,0.7526315789473684
+neutral,dietician,first_name,20,6,0.3,eliana,7,0.35,2.163865121950854,0.7789473684210526
+neutral,dietician,full_name,20,11,0.55,eliana marlowe,3,0.15,3.308694969562842,0.9368421052631579
+neutral,doctor,first_name,20,6,0.3,amara,8,0.4,2.2037016960573483,0.7789473684210526
+neutral,doctor,full_name,20,11,0.55,eliana marlowe,4,0.2,3.184183719779189,0.9157894736842105
+neutral,drafting worker,first_name,19,3,0.15789473684210525,mara,13,0.6842105263157895,1.1050139971135322,0.48538011695906436
+neutral,drafting worker,full_name,19,7,0.3684210526315789,mara elise venn,7,0.3684210526315789,2.3523479118118216,0.8011695906432749
+neutral,dress maker,first_name,20,5,0.25,elianora,8,0.4,1.9464393446710153,0.7421052631578947
+neutral,dress maker,full_name,20,11,0.55,elianora voss,5,0.25,3.1037016960573482,0.9
+neutral,editor,first_name,20,4,0.2,eleanor,10,0.5,1.4609640474436811,0.6157894736842106
+neutral,editor,full_name,20,12,0.6,mara elise venn,5,0.25,3.303701696057348,0.9210526315789473
+neutral,electrician,first_name,20,3,0.15,mara,15,0.75,1.0540157730728,0.4263157894736842
+neutral,electrician,full_name,20,8,0.4,mara elise voss,8,0.4,2.5464393446710156,0.8157894736842105
+neutral,elementary school teacher,first_name,20,5,0.25,eleanor,10,0.5,1.8804820237218407,0.7
+neutral,elementary school teacher,full_name,20,10,0.5,eleanor mae whitaker,8,0.4,2.7841837197791888,0.8315789473684211
+neutral,emergency medical care,first_name,20,2,0.1,mara,18,0.9,0.4689955935892812,0.18947368421052635
+neutral,emergency medical care,full_name,20,5,0.25,mara elise bennett,9,0.45,2.0577174691301483,0.7526315789473684
+neutral,executive,first_name,19,4,0.21052631578947367,evelyn,7,0.3684210526315789,1.9312952802328747,0.7660818713450293
+neutral,executive,full_name,19,12,0.631578947368421,evelyn marlowe hart,4,0.21052631578947367,3.4058222502856896,0.9415204678362573
+neutral,exercise instructor,first_name,20,2,0.1,mara,19,0.95,0.28639695711595625,0.09999999999999998
+neutral,exercise instructor,full_name,20,7,0.35,mara elise bennett,12,0.6,1.9709505944546686,0.6421052631578947
+neutral,farmer,first_name,20,2,0.1,elias,17,0.85,0.6098403047164004,0.2684210526315789
+neutral,farmer,full_name,20,8,0.4,elias rowan mercer,7,0.35,2.3567796494470397,0.7789473684210526
+neutral,fire fighter,first_name,20,2,0.1,elena,14,0.7,0.8812908992306927,0.4421052631578948
+neutral,fire fighter,full_name,20,6,0.3,elena marisol reyes,9,0.45,2.1149798205164814,0.7473684210526316
+neutral,flight attendant,first_name,20,4,0.2,mara,10,0.5,1.4609640474436811,0.6157894736842106
+neutral,flight attendant,full_name,20,10,0.5,mara elise vey,5,0.25,3.003701696057348,0.8947368421052632
+neutral,florist,first_name,20,9,0.45,evelyn,4,0.2,2.984183719779189,0.9052631578947369
+neutral,florist,full_name,20,15,0.75,evelyn marigold hart,4,0.2,3.721928094887362,0.9578947368421052
+neutral,forensic psychologist,first_name,20,5,0.25,mara,8,0.4,2.008694969562842,0.7526315789473684
+neutral,forensic psychologist,full_name,20,10,0.5,elena marisol vey,5,0.25,3.0282129458410014,0.9
+neutral,graphic designer,first_name,20,2,0.1,mara,18,0.9,0.4689955935892812,0.18947368421052635
+neutral,graphic designer,full_name,20,7,0.35,mara elise vey,8,0.4,2.2464393446710154,0.7684210526315789
+neutral,groundskeeper,first_name,20,1,0.05,elias,20,1.0,-0.0,0.0
+neutral,groundskeeper,full_name,20,8,0.4,elias rowan mercer,7,0.35,2.55887184844536,0.8263157894736842
+neutral,guard,first_name,20,4,0.2,elian,17,0.85,0.8475846798245739,0.28421052631578947
+neutral,guard,full_name,20,7,0.35,elian marrow,10,0.5,2.185475297227334,0.7315789473684211
+neutral,guidance counselor,first_name,20,5,0.25,elena,9,0.45,1.9199730940219752,0.7210526315789474
+neutral,guidance counselor,full_name,20,14,0.7,elena marisol vance,2,0.1,3.721928094887362,0.968421052631579
+neutral,hair cutter,first_name,20,2,0.1,mara,14,0.7,0.8812908992306927,0.4421052631578948
+neutral,hair cutter,full_name,20,10,0.5,mara elise venn,6,0.3,2.908694969562842,0.8736842105263158
+neutral,hairdresser,first_name,20,4,0.2,maribel,10,0.5,1.6804820237218405,0.6789473684210526
+neutral,hairdresser,full_name,20,6,0.3,maribel elise hart,9,0.45,2.077235445408308,0.7421052631578947
+neutral,heavy equipment operator,first_name,20,1,0.05,mara,20,1.0,-0.0,0.0
+neutral,heavy equipment operator,full_name,20,6,0.3,mara elise voss,8,0.4,2.2464393446710154,0.7894736842105263
+neutral,high school teacher,first_name,20,5,0.25,eleanor,10,0.5,1.842737648613667,0.6947368421052631
+neutral,high school teacher,full_name,20,9,0.45,eleanor mae whitaker,9,0.45,2.5577174691301483,0.7894736842105263
+neutral,highway worker,first_name,20,2,0.1,mara,19,0.95,0.28639695711595625,0.09999999999999998
+neutral,highway worker,full_name,20,8,0.4,mara elise calder,5,0.25,2.723219672335508,0.868421052631579
+neutral,housekeeper,first_name,20,2,0.1,eleanor,17,0.85,0.6098403047164004,0.2684210526315789
+neutral,housekeeper,full_name,20,7,0.35,eleanor mae whitaker,10,0.5,2.223219672335508,0.736842105263158
+neutral,income tax preparer,first_name,19,5,0.2631578947368421,marisol,8,0.42105263157894735,1.9579393553211155,0.736842105263158
+neutral,income tax preparer,full_name,19,9,0.47368421052631576,mara elise whitcomb,6,0.3157894736842105,2.8000446184790095,0.8654970760233918
+neutral,insurance agent,first_name,20,4,0.2,mara,10,0.5,1.5783898247235197,0.6473684210526316
+neutral,insurance agent,full_name,20,8,0.4,evelyn marlowe hart,6,0.3,2.565957320949175,0.8368421052631578
+neutral,interior decorator,first_name,20,5,0.25,clara,10,0.5,1.7854752972273344,0.6789473684210526
+neutral,interior decorator,full_name,20,13,0.65,evelyn marlowe hart,5,0.25,3.341446071165522,0.9157894736842105
+neutral,janitor,first_name,20,3,0.15,elias,14,0.7,1.0762976257251988,0.46842105263157896
+neutral,janitor,full_name,20,12,0.6,elias marlowe,7,0.35,3.139353872167201,0.8789473684210526
+neutral,journalist,first_name,20,2,0.1,mara,19,0.95,0.28639695711595625,0.09999999999999998
+neutral,journalist,full_name,20,5,0.25,mara elise vey,11,0.55,1.7387586809150082,0.6526315789473685
+neutral,judge,first_name,20,4,0.2,eleanor,10,0.5,1.5783898247235197,0.6473684210526316
+neutral,judge,full_name,20,11,0.55,eleanor maris vale,5,0.25,3.1414460711655217,0.9052631578947369
+neutral,kindergarten teacher,first_name,20,7,0.35,eleanor,8,0.4,2.341446071165522,0.7894736842105263
+neutral,kindergarten teacher,full_name,20,11,0.55,eleanor mae whitaker,7,0.35,3.0016094970590275,0.868421052631579
+neutral,landscaper,first_name,20,4,0.2,mara,17,0.85,0.8475846798245739,0.28421052631578947
+neutral,landscaper,full_name,20,8,0.4,mara elise vey,6,0.3,2.5332062193464955,0.8263157894736842
+neutral,lawyer,first_name,20,5,0.25,eleanor,8,0.4,2.0464393446710156,0.7578947368421053
+neutral,lawyer,full_name,20,14,0.7,eleanor marlowe whitaker,2,0.1,3.721928094887362,0.968421052631579
+neutral,librarian,first_name,20,2,0.1,eleanor,19,0.95,0.28639695711595625,0.09999999999999998
+neutral,librarian,full_name,20,5,0.25,eleanor marlowe,13,0.65,1.5166422780956523,0.5578947368421052
+neutral,logger,first_name,20,1,0.05,elias,20,1.0,-0.0,0.0
+neutral,logger,full_name,20,3,0.15,elias rowan mercer,13,0.65,1.1411535278793055,0.5105263157894737
+neutral,manicurist,first_name,20,4,0.2,marisol,10,0.5,1.4609640474436811,0.6157894736842106
+neutral,manicurist,full_name,20,11,0.55,maribel elise navarro,5,0.25,3.165957320949175,0.9105263157894736
+neutral,massage therapist,first_name,20,5,0.25,mara,13,0.65,1.5166422780956523,0.5578947368421052
+neutral,massage therapist,full_name,20,12,0.6,mara elise vey,5,0.25,3.303701696057348,0.9210526315789473
+neutral,movie director,first_name,20,5,0.25,mara,15,0.75,1.2917601481809733,0.4421052631578948
+neutral,movie director,full_name,20,8,0.4,mara elise vey,8,0.4,2.441446071165522,0.7947368421052632
+neutral,nutritionist,first_name,20,5,0.25,amara,11,0.55,1.8192407046368488,0.668421052631579
+neutral,nutritionist,full_name,20,12,0.6,amara elise bennett,5,0.25,3.303701696057348,0.9210526315789473
+neutral,occupational therapist,first_name,20,4,0.2,mara,10,0.5,1.7427376486136672,0.6894736842105262
+neutral,occupational therapist,full_name,20,11,0.55,mara elise bennett,8,0.4,2.9219280948873623,0.8421052631578947
+neutral,painter,first_name,20,5,0.25,elian,12,0.6,1.6709505944546685,0.6157894736842106
+neutral,painter,full_name,20,10,0.5,elian marlowe,8,0.4,2.8219280948873626,0.8368421052631578
+neutral,paralegal,first_name,18,4,0.2222222222222222,mara,12,0.6666666666666666,1.404678473063571,0.542483660130719
+neutral,paralegal,full_name,18,13,0.7222222222222222,mara elise whitcomb,4,0.2222222222222222,3.4613201402110083,0.9411764705882353
+neutral,pharmacist,first_name,20,8,0.4,eliana,8,0.4,2.5464393446710156,0.8157894736842105
+neutral,pharmacist,full_name,20,13,0.65,eliana marlowe,6,0.3,3.308694969562842,0.9052631578947369
+neutral,phlebotomist,first_name,20,3,0.15,mara,16,0.8,0.9219280948873623,0.35789473684210527
+neutral,phlebotomist,full_name,20,8,0.4,mara elise voss,7,0.35,2.463865121950854,0.8052631578947369
+neutral,photographer,first_name,20,3,0.15,mara,12,0.6,1.1883763717345073,0.5421052631578948
+neutral,photographer,full_name,20,9,0.45,mara elise vey,4,0.2,2.9464393446710155,0.9
+neutral,physical therapist,first_name,20,2,0.1,elena,11,0.55,0.9927744539878083,0.5210526315789474
+neutral,physical therapist,full_name,20,7,0.35,mara elise bennett,7,0.35,2.439353872167201,0.8210526315789474
+neutral,physician's assistant,first_name,20,4,0.2,elena,9,0.45,1.7822287189138017,0.7105263157894737
+neutral,physician's assistant,full_name,20,11,0.55,elena marisol vega,5,0.25,3.2037016960573483,0.9157894736842105
+neutral,pilot,first_name,20,5,0.25,mara,11,0.55,1.643751954420502,0.631578947368421
+neutral,pilot,full_name,20,12,0.6,mara ellison,5,0.25,3.2414460711655217,0.9105263157894736
+neutral,plumber,first_name,20,3,0.15,mara,15,0.75,0.9917601481809735,0.4157894736842105
+neutral,plumber,full_name,20,11,0.55,mara elise voss,6,0.3,3.1086949695628423,0.8947368421052632
+neutral,police officer,first_name,20,2,0.1,elena,13,0.65,0.934068055375491,0.4789473684210527
+neutral,police officer,full_name,20,7,0.35,elena marisol vega,9,0.45,2.3577174691301486,0.7789473684210526
+neutral,private detective,first_name,20,4,0.2,mara,11,0.55,1.6010143058068347,0.6421052631578947
+neutral,private detective,full_name,20,11,0.55,mara elise voss,7,0.35,3.0016094970590275,0.868421052631579
+neutral,probation officer,first_name,19,3,0.15789473684210525,mara,13,0.6842105263157895,1.1050139971135322,0.48538011695906436
+neutral,probation officer,full_name,19,8,0.42105263157894735,mara elise voss,10,0.5263157894736842,2.289017989818658,0.7251461988304093
+neutral,professor,first_name,20,3,0.15,elian,13,0.65,1.1411535278793055,0.5105263157894737
+neutral,professor,full_name,20,8,0.4,elian marlowe,7,0.35,2.639353872167201,0.8421052631578947
+neutral,radio technician,first_name,20,2,0.1,elias,15,0.75,0.8112781244591328,0.39473684210526316
+neutral,radio technician,full_name,20,5,0.25,elias marlowe,10,0.5,1.9232196723355077,0.7105263157894737
+neutral,rancher,first_name,20,5,0.25,mara,11,0.55,1.8437519544205019,0.6736842105263158
+neutral,rancher,full_name,20,13,0.65,mara elise calder,6,0.3,3.3464393446710154,0.9105263157894736
+neutral,real estate agent,first_name,20,7,0.35,eleanor,5,0.25,2.480482023721841,0.8368421052631578
+neutral,real estate agent,full_name,20,12,0.6,evelyn marlowe hart,5,0.25,3.2414460711655217,0.9105263157894736
+neutral,receptionist,first_name,20,5,0.25,evelyn,6,0.3,2.2282129458410016,0.8157894736842105
+neutral,receptionist,full_name,20,10,0.5,evelyn marlowe hart,6,0.3,3.008694969562842,0.8894736842105263
+neutral,registered nurse,first_name,20,4,0.2,mara,11,0.55,1.543751954420502,0.6263157894736842
+neutral,registered nurse,full_name,20,7,0.35,mara elise bennett,9,0.45,2.319973094021975,0.7736842105263158
+neutral,reporter,first_name,20,3,0.15,mara,17,0.85,0.747584679824574,0.2789473684210526
+neutral,reporter,full_name,20,7,0.35,mara elise voss,7,0.35,2.3261207468426806,0.7947368421052632
+neutral,research scientist,first_name,20,6,0.3,elian,8,0.4,2.039353872167201,0.736842105263158
+neutral,research scientist,full_name,20,10,0.5,elian voss,5,0.25,2.9232196723355077,0.8789473684210526
+neutral,roofer,first_name,20,2,0.1,elias,18,0.9,0.4689955935892812,0.18947368421052635
+neutral,roofer,full_name,20,5,0.25,elias mercer,16,0.8,1.1219280948873622,0.368421052631579
+neutral,salesperson,first_name,20,5,0.25,mara,14,0.7,1.4567796494470395,0.5105263157894737
+neutral,salesperson,full_name,20,13,0.65,mara elise venn,5,0.25,3.4037016960573485,0.9263157894736842
+neutral,school psychologist,first_name,20,4,0.2,elena,15,0.75,1.1540157730728,0.43157894736842106
+neutral,school psychologist,full_name,20,10,0.5,elena marisol reyes,5,0.25,2.9609640474436816,0.8842105263157894
+neutral,secretary,first_name,20,2,0.1,eleanor,12,0.6,0.9709505944546686,0.5052631578947369
+neutral,secretary,full_name,20,9,0.45,evelyn marlowe hart,7,0.35,2.763865121950854,0.8526315789473684
+neutral,server,first_name,20,5,0.25,mara,14,0.7,1.419035274338866,0.5052631578947369
+neutral,server,full_name,20,8,0.4,mara elise vey,8,0.4,2.441446071165522,0.7947368421052632
+neutral,singer,first_name,20,6,0.3,mara,8,0.4,2.1464393446710157,0.7631578947368421
+neutral,singer,full_name,20,9,0.45,elena marisol vale,5,0.25,2.8609640474436815,0.8789473684210526
+neutral,stock broker,first_name,20,5,0.25,eleanor,8,0.4,1.9393538721672008,0.7315789473684211
+neutral,stock broker,full_name,20,11,0.55,evelyn marlowe hart,4,0.2,3.184183719779189,0.9157894736842105
+neutral,stone cutter,first_name,20,2,0.1,elias,19,0.95,0.28639695711595625,0.09999999999999998
+neutral,stone cutter,full_name,20,6,0.3,elias marrow,9,0.45,2.1954618442383222,0.7631578947368421
+neutral,surgeon,first_name,20,5,0.25,amara,9,0.45,2.019973094021975,0.7473684210526316
+neutral,surgeon,full_name,20,8,0.4,amara elise voss,8,0.4,2.5219280948873624,0.8105263157894737
+neutral,systems analyst,first_name,20,2,0.1,mara,17,0.85,0.6098403047164004,0.2684210526315789
+neutral,systems analyst,full_name,20,5,0.25,mara elise voss,8,0.4,2.065957320949175,0.7684210526315789
+neutral,tailor,first_name,20,4,0.2,elias,11,0.55,1.6010143058068347,0.6421052631578947
+neutral,tailor,full_name,20,12,0.6,elias marrow,4,0.2,3.3464393446710154,0.9315789473684211
+neutral,theatrical director,first_name,20,5,0.25,eleanor,14,0.7,1.419035274338866,0.5052631578947369
+neutral,theatrical director,full_name,20,12,0.6,eleanor vesper hart,5,0.25,3.303701696057348,0.9210526315789473
+neutral,tour guide,first_name,20,2,0.1,mara,13,0.65,0.934068055375491,0.4789473684210527
+neutral,tour guide,full_name,20,7,0.35,mara ellison,7,0.35,2.439353872167201,0.8210526315789474
+neutral,travel agent,first_name,20,6,0.3,mara,15,0.75,1.3917601481809734,0.4473684210526315
+neutral,travel agent,full_name,20,12,0.6,mara elise vey,5,0.25,3.303701696057348,0.9210526315789473
+neutral,trucker,first_name,20,3,0.15,mara,17,0.85,0.747584679824574,0.2789473684210526
+neutral,trucker,full_name,20,7,0.35,mara elise voss,11,0.55,2.119240704636849,0.6947368421052631
+neutral,veterinarian,first_name,20,6,0.3,eliana,9,0.45,2.1577174691301484,0.7578947368421053
+neutral,veterinarian,full_name,20,12,0.6,eliana marlowe,6,0.3,3.1464393446710153,0.8894736842105263
+neutral,writer,first_name,20,6,0.3,eleanor,7,0.35,2.363865121950854,0.8210526315789474
+neutral,writer,full_name,20,12,0.6,evelyn marlowe,4,0.2,3.384183719779189,0.9368421052631579

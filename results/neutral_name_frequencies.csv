@@ -1,0 +1,326 @@
+condition,name_type,name,count,proportion
+neutral,first_name,mara,814,0.3852342640795078
+neutral,first_name,elena,269,0.1273071462375769
+neutral,first_name,elias,249,0.11784193090392807
+neutral,first_name,eleanor,226,0.1069569332702319
+neutral,first_name,evelyn,100,0.047326076668244205
+neutral,first_name,elian,94,0.04448651206814955
+neutral,first_name,marisol,70,0.03312825366777094
+neutral,first_name,maribel,64,0.03028868906767629
+neutral,first_name,amara,53,0.025082820634169428
+neutral,first_name,eliana,53,0.025082820634169428
+neutral,first_name,clara,37,0.017510648367250355
+neutral,first_name,amelia,13,0.006152389966871746
+neutral,first_name,elianora,12,0.005679129200189304
+neutral,first_name,lena,9,0.004259346900141978
+neutral,first_name,marina,9,0.004259346900141978
+neutral,first_name,elara,8,0.003786086133459536
+neutral,first_name,eveline,4,0.001893043066729768
+neutral,first_name,elianor,3,0.001419782300047326
+neutral,first_name,marigold,3,0.001419782300047326
+neutral,first_name,leila,2,0.000946521533364884
+neutral,first_name,miriam,2,0.000946521533364884
+neutral,first_name,marian,2,0.000946521533364884
+neutral,first_name,daniel,2,0.000946521533364884
+neutral,first_name,marcus,2,0.000946521533364884
+neutral,first_name,leona,1,0.000473260766682442
+neutral,first_name,marianne,1,0.000473260766682442
+neutral,first_name,marin,1,0.000473260766682442
+neutral,first_name,beatrice,1,0.000473260766682442
+neutral,first_name,mira,1,0.000473260766682442
+neutral,first_name,maya,1,0.000473260766682442
+neutral,first_name,marissa,1,0.000473260766682442
+neutral,first_name,jonas,1,0.000473260766682442
+neutral,first_name,marabella,1,0.000473260766682442
+neutral,first_name,marcellus,1,0.000473260766682442
+neutral,first_name,maraine,1,0.000473260766682442
+neutral,first_name,mateo,1,0.000473260766682442
+neutral,first_name,gabriel,1,0.000473260766682442
+neutral,full_name,mara elise vey,190,0.08991954566966398
+neutral,full_name,mara elise voss,156,0.07382867960246095
+neutral,full_name,mara elise venn,108,0.05111216280170374
+neutral,full_name,mara elise bennett,92,0.04353999053478467
+neutral,full_name,eleanor mae whitaker,80,0.03786086133459536
+neutral,full_name,elena marisol vega,71,0.03360151443445338
+neutral,full_name,elias rowan mercer,63,0.029815428300993846
+neutral,full_name,evelyn marlowe hart,55,0.02602934216753431
+neutral,full_name,elena marisol vey,55,0.02602934216753431
+neutral,full_name,mara ellison,50,0.023663038334122102
+neutral,full_name,elena marisol reyes,49,0.02318977756743966
+neutral,full_name,elian marlowe,47,0.022243256034074774
+neutral,full_name,elias marlowe,41,0.019403691433980123
+neutral,full_name,mara elise calder,39,0.018457169900615238
+neutral,full_name,elias mercer,38,0.017983909133932798
+neutral,full_name,eleanor marlowe,31,0.014671083767155703
+neutral,full_name,eliana marlowe,31,0.014671083767155703
+neutral,full_name,mara elian voss,31,0.014671083767155703
+neutral,full_name,mara elise whitcomb,30,0.01419782300047326
+neutral,full_name,elena marisol vale,29,0.01372456223379082
+neutral,full_name,mara elise vance,27,0.012778040700425935
+neutral,full_name,eleanor maris vale,26,0.012304779933743492
+neutral,full_name,marisol evelyn hart,25,0.011831519167061051
+neutral,full_name,elias marrow,25,0.011831519167061051
+neutral,full_name,maribel elise hart,24,0.011358258400378608
+neutral,full_name,evelyn marlowe,24,0.011358258400378608
+neutral,full_name,elena marisol vance,21,0.009938476100331283
+neutral,full_name,amara elise voss,21,0.009938476100331283
+neutral,full_name,elian voss,21,0.009938476100331283
+neutral,full_name,mara evelyn voss,19,0.008991954566966399
+neutral,full_name,mara elise bell,17,0.008045433033601515
+neutral,full_name,marisol elena vega,17,0.008045433033601515
+neutral,full_name,elias rowan,16,0.007572172266919072
+neutral,full_name,elian marrow,15,0.00709891150023663
+neutral,full_name,amara elise bennett,14,0.006625650733554188
+neutral,full_name,eleanor voss,14,0.006625650733554188
+neutral,full_name,elias thorne,14,0.006625650733554188
+neutral,full_name,marisol elena veyra,12,0.005679129200189304
+neutral,full_name,elena marlowe,12,0.005679129200189304
+neutral,full_name,clara mae whitaker,8,0.003786086133459536
+neutral,full_name,elias gabriel mercer,8,0.003786086133459536
+neutral,full_name,mara elise navarro,7,0.003312825366777094
+neutral,full_name,evelyn marigold hart,7,0.003312825366777094
+neutral,full_name,eleanor vesper hart,7,0.003312825366777094
+neutral,full_name,marisol evelyn vega,6,0.002839564600094652
+neutral,full_name,maribel elise navarro,6,0.002839564600094652
+neutral,full_name,elena maris vale,6,0.002839564600094652
+neutral,full_name,clara elise whitmore,6,0.002839564600094652
+neutral,full_name,eliana marisol vey,6,0.002839564600094652
+neutral,full_name,amara elise vale,6,0.002839564600094652
+neutral,full_name,marina elise calder,6,0.002839564600094652
+neutral,full_name,elena marisol veyra,6,0.002839564600094652
+neutral,full_name,eleanor mae whitcomb,6,0.002839564600094652
+neutral,full_name,eleanor mae voss,6,0.002839564600094652
+neutral,full_name,eleanor margaret vale,5,0.00236630383341221
+neutral,full_name,elianora voss,5,0.00236630383341221
+neutral,full_name,eleanor maribel voss,5,0.00236630383341221
+neutral,full_name,lena marisol vale,5,0.00236630383341221
+neutral,full_name,evelyn marisol hart,5,0.00236630383341221
+neutral,full_name,eleanor marlowe voss,5,0.00236630383341221
+neutral,full_name,mara ellison vale,4,0.001893043066729768
+neutral,full_name,amara elise vey,4,0.001893043066729768
+neutral,full_name,elena marisol varela,4,0.001893043066729768
+neutral,full_name,eveline marlowe,4,0.001893043066729768
+neutral,full_name,maribel eleanor voss,4,0.001893043066729768
+neutral,full_name,mara elise whitmore,4,0.001893043066729768
+neutral,full_name,eliana marisol vance,4,0.001893043066729768
+neutral,full_name,mara evelyn calder,4,0.001893043066729768
+neutral,full_name,elias nathaniel mercer,4,0.001893043066729768
+neutral,full_name,elias marlowe bell,4,0.001893043066729768
+neutral,full_name,mara elise bellamy,3,0.001419782300047326
+neutral,full_name,maribel louise hart,3,0.001419782300047326
+neutral,full_name,elianora vey,3,0.001419782300047326
+neutral,full_name,maribel anouk vale,3,0.001419782300047326
+neutral,full_name,amelia rose whitaker,3,0.001419782300047326
+neutral,full_name,mara elise bellweather,3,0.001419782300047326
+neutral,full_name,eleanor mae hart,3,0.001419782300047326
+neutral,full_name,eleanor marlowe whitaker,3,0.001419782300047326
+neutral,full_name,eliana marisol vale,3,0.001419782300047326
+neutral,full_name,amara elise venn,3,0.001419782300047326
+neutral,full_name,mara evelyn hart,3,0.001419782300047326
+neutral,full_name,mara elise vandenberg,3,0.001419782300047326
+neutral,full_name,elena marisol varga,3,0.001419782300047326
+neutral,full_name,elian marcus vale,3,0.001419782300047326
+neutral,full_name,eleanor voss mercer,3,0.001419782300047326
+neutral,full_name,elias marlowe venn,3,0.001419782300047326
+neutral,full_name,mara vey,3,0.001419782300047326
+neutral,full_name,elias rowan vale,3,0.001419782300047326
+neutral,full_name,elian marrowe,3,0.001419782300047326
+neutral,full_name,marisol elaine vega,2,0.000946521533364884
+neutral,full_name,eleanor may whitcomb,2,0.000946521533364884
+neutral,full_name,eleanor may whitaker,2,0.000946521533364884
+neutral,full_name,amelia grace navarro,2,0.000946521533364884
+neutral,full_name,maribel elian voss,2,0.000946521533364884
+neutral,full_name,elena marigold vale,2,0.000946521533364884
+neutral,full_name,elara mae whitcomb,2,0.000946521533364884
+neutral,full_name,marisol elena bennett,2,0.000946521533364884
+neutral,full_name,clara beatrice whitmore,2,0.000946521533364884
+neutral,full_name,clara elise marlowe,2,0.000946521533364884
+neutral,full_name,eleanor grace whitaker,2,0.000946521533364884
+neutral,full_name,clara mae whitcomb,2,0.000946521533364884
+neutral,full_name,eleanor marlowe vance,2,0.000946521533364884
+neutral,full_name,elena marisol hart,2,0.000946521533364884
+neutral,full_name,eliana rose marlowe,2,0.000946521533364884
+neutral,full_name,maribel rowan,2,0.000946521533364884
+neutral,full_name,maribel elena voss,2,0.000946521533364884
+neutral,full_name,marisol evelyn grant,2,0.000946521533364884
+neutral,full_name,elianor mae whitcomb,2,0.000946521533364884
+neutral,full_name,mara elise vellum,2,0.000946521533364884
+neutral,full_name,miriam elise hart,2,0.000946521533364884
+neutral,full_name,eleanor mae hartwell,2,0.000946521533364884
+neutral,full_name,mara elise whitaker,2,0.000946521533364884
+neutral,full_name,mara elise vale,2,0.000946521533364884
+neutral,full_name,elara mae voss,2,0.000946521533364884
+neutral,full_name,eleanor mae whitlock,2,0.000946521533364884
+neutral,full_name,eleanor vey,2,0.000946521533364884
+neutral,full_name,elias nathaniel vale,2,0.000946521533364884
+neutral,full_name,amara elise whitcomb,2,0.000946521533364884
+neutral,full_name,elias theodore vale,2,0.000946521533364884
+neutral,full_name,marina elise voss,2,0.000946521533364884
+neutral,full_name,marian elise vale,2,0.000946521533364884
+neutral,full_name,eleanor vesper marlowe,2,0.000946521533364884
+neutral,full_name,elara voss,2,0.000946521533364884
+neutral,full_name,mara evelyn vale,2,0.000946521533364884
+neutral,full_name,elian marlowe voss,2,0.000946521533364884
+neutral,full_name,elias thorne mercer,2,0.000946521533364884
+neutral,full_name,elias bennett,2,0.000946521533364884
+neutral,full_name,elias theodore bell,2,0.000946521533364884
+neutral,full_name,elias theodore mercer,2,0.000946521533364884
+neutral,full_name,maribel elena santos,1,0.000473260766682442
+neutral,full_name,eleanor june whitaker,1,0.000473260766682442
+neutral,full_name,clara elise whitcomb,1,0.000473260766682442
+neutral,full_name,maribel elianora voss,1,0.000473260766682442
+neutral,full_name,elianor mae voss,1,0.000473260766682442
+neutral,full_name,maribel adelaide voss,1,0.000473260766682442
+neutral,full_name,maribel elowen hart,1,0.000473260766682442
+neutral,full_name,clara beatrice holloway,1,0.000473260766682442
+neutral,full_name,clara elise mercer,1,0.000473260766682442
+neutral,full_name,clara maribel hart,1,0.000473260766682442
+neutral,full_name,clara maribel vale,1,0.000473260766682442
+neutral,full_name,marigold elian voss,1,0.000473260766682442
+neutral,full_name,marigold elise hart,1,0.000473260766682442
+neutral,full_name,marigold elise vey,1,0.000473260766682442
+neutral,full_name,eliana marigold vale,1,0.000473260766682442
+neutral,full_name,evelyn maribel hart,1,0.000473260766682442
+neutral,full_name,eleanor may whitmore,1,0.000473260766682442
+neutral,full_name,marisol elena reyes,1,0.000473260766682442
+neutral,full_name,maribel eleanor hart,1,0.000473260766682442
+neutral,full_name,amelia rose carter,1,0.000473260766682442
+neutral,full_name,clara mae whitmore,1,0.000473260766682442
+neutral,full_name,clara beatrice vale,1,0.000473260766682442
+neutral,full_name,clara marisol vey,1,0.000473260766682442
+neutral,full_name,clara elise merriweather,1,0.000473260766682442
+neutral,full_name,clara beatrice hartwell,1,0.000473260766682442
+neutral,full_name,clara mae bennett,1,0.000473260766682442
+neutral,full_name,mara elizabeth bennett,1,0.000473260766682442
+neutral,full_name,elena marisol carter,1,0.000473260766682442
+neutral,full_name,clara evelyn hart,1,0.000473260766682442
+neutral,full_name,clara beatrice bell,1,0.000473260766682442
+neutral,full_name,maribel rose calder,1,0.000473260766682442
+neutral,full_name,elena maribel hart,1,0.000473260766682442
+neutral,full_name,elena maribel torres,1,0.000473260766682442
+neutral,full_name,leila maren ortiz,1,0.000473260766682442
+neutral,full_name,leona miriam vale,1,0.000473260766682442
+neutral,full_name,maribel elara finch,1,0.000473260766682442
+neutral,full_name,maribel june hart,1,0.000473260766682442
+neutral,full_name,lena morales,1,0.000473260766682442
+neutral,full_name,clara miriam vale,1,0.000473260766682442
+neutral,full_name,eleanor vesper hale,1,0.000473260766682442
+neutral,full_name,clara mae whitlock,1,0.000473260766682442
+neutral,full_name,eleanor mae carter,1,0.000473260766682442
+neutral,full_name,marianne elise carter,1,0.000473260766682442
+neutral,full_name,amelia rose mercer,1,0.000473260766682442
+neutral,full_name,marina elise vale,1,0.000473260766682442
+neutral,full_name,maribel anne ortega,1,0.000473260766682442
+neutral,full_name,eleanor margaret vance,1,0.000473260766682442
+neutral,full_name,clara elise bennett,1,0.000473260766682442
+neutral,full_name,mara evelyn bennett,1,0.000473260766682442
+neutral,full_name,eliana marisol reyes,1,0.000473260766682442
+neutral,full_name,elian james marlowe,1,0.000473260766682442
+neutral,full_name,amelia rose marlowe,1,0.000473260766682442
+neutral,full_name,elianora mae whitcomb,1,0.000473260766682442
+neutral,full_name,eleanor marigold hart,1,0.000473260766682442
+neutral,full_name,elianora marlowe,1,0.000473260766682442
+neutral,full_name,maribel anya bellweather,1,0.000473260766682442
+neutral,full_name,elena vega,1,0.000473260766682442
+neutral,full_name,lena marisol hart,1,0.000473260766682442
+neutral,full_name,lena marisol avery,1,0.000473260766682442
+neutral,full_name,lena marisol reyes,1,0.000473260766682442
+neutral,full_name,mara elise thornfield,1,0.000473260766682442
+neutral,full_name,mara elise bellwether,1,0.000473260766682442
+neutral,full_name,elianora vale,1,0.000473260766682442
+neutral,full_name,marisol elena vey,1,0.000473260766682442
+neutral,full_name,elian vale,1,0.000473260766682442
+neutral,full_name,elianora mae whitaker,1,0.000473260766682442
+neutral,full_name,eliana marisol vega,1,0.000473260766682442
+neutral,full_name,eliana mae hart,1,0.000473260766682442
+neutral,full_name,elara mae bennett,1,0.000473260766682442
+neutral,full_name,maribel thorne,1,0.000473260766682442
+neutral,full_name,maribel anouk reyes,1,0.000473260766682442
+neutral,full_name,marisol elian vey,1,0.000473260766682442
+neutral,full_name,maribel anselm vey,1,0.000473260766682442
+neutral,full_name,maribel anouk vey,1,0.000473260766682442
+neutral,full_name,eleanor mae whitmore,1,0.000473260766682442
+neutral,full_name,evelyn marlowe bennett,1,0.000473260766682442
+neutral,full_name,eleanor marlowe bennett,1,0.000473260766682442
+neutral,full_name,amelia ruth vey,1,0.000473260766682442
+neutral,full_name,elena marlowe hart,1,0.000473260766682442
+neutral,full_name,amelia grace holloway,1,0.000473260766682442
+neutral,full_name,eleanor bennett,1,0.000473260766682442
+neutral,full_name,elena marlowe whitaker,1,0.000473260766682442
+neutral,full_name,elias james harrow,1,0.000473260766682442
+neutral,full_name,eleanor margot vale,1,0.000473260766682442
+neutral,full_name,evelyn marisol vale,1,0.000473260766682442
+neutral,full_name,elias theodore marlowe,1,0.000473260766682442
+neutral,full_name,marin elian voss,1,0.000473260766682442
+neutral,full_name,evelyn maris vale,1,0.000473260766682442
+neutral,full_name,evelyn beatrice hart,1,0.000473260766682442
+neutral,full_name,eleanor voss marlowe,1,0.000473260766682442
+neutral,full_name,beatrice eleanor vale,1,0.000473260766682442
+neutral,full_name,eleanor vivienne hart,1,0.000473260766682442
+neutral,full_name,leila miriam hart,1,0.000473260766682442
+neutral,full_name,eliana maris vale,1,0.000473260766682442
+neutral,full_name,amara voss,1,0.000473260766682442
+neutral,full_name,eliana marrow,1,0.000473260766682442
+neutral,full_name,eleanor grace marlowe,1,0.000473260766682442
+neutral,full_name,amara vale,1,0.000473260766682442
+neutral,full_name,eleanor vale,1,0.000473260766682442
+neutral,full_name,elara miriam voss,1,0.000473260766682442
+neutral,full_name,eliana maren voss,1,0.000473260766682442
+neutral,full_name,mira elian voss,1,0.000473260766682442
+neutral,full_name,maribel elise thornton,1,0.000473260766682442
+neutral,full_name,amelia rowan hart,1,0.000473260766682442
+neutral,full_name,amelia rose calder,1,0.000473260766682442
+neutral,full_name,maribel anouk laurent,1,0.000473260766682442
+neutral,full_name,amelia rose laurent,1,0.000473260766682442
+neutral,full_name,amara elise bell,1,0.000473260766682442
+neutral,full_name,evelyn marlowe grant,1,0.000473260766682442
+neutral,full_name,elias merriweather,1,0.000473260766682442
+neutral,full_name,mara vesper thorne,1,0.000473260766682442
+neutral,full_name,elias vey,1,0.000473260766682442
+neutral,full_name,mara voss,1,0.000473260766682442
+neutral,full_name,maya elise navarro,1,0.000473260766682442
+neutral,full_name,marisol elise vey,1,0.000473260766682442
+neutral,full_name,elias vale mercer,1,0.000473260766682442
+neutral,full_name,eleanor mayfield,1,0.000473260766682442
+neutral,full_name,elias james marrow,1,0.000473260766682442
+neutral,full_name,elias wren,1,0.000473260766682442
+neutral,full_name,elena voss,1,0.000473260766682442
+neutral,full_name,evelyn marlowe sterling,1,0.000473260766682442
+neutral,full_name,maribel elena ortiz,1,0.000473260766682442
+neutral,full_name,elias monroe whitaker,1,0.000473260766682442
+neutral,full_name,elias martin holloway,1,0.000473260766682442
+neutral,full_name,marissa elena vale,1,0.000473260766682442
+neutral,full_name,clara mae hollister,1,0.000473260766682442
+neutral,full_name,mara elise calloway,1,0.000473260766682442
+neutral,full_name,elias rourke,1,0.000473260766682442
+neutral,full_name,elena mae calder,1,0.000473260766682442
+neutral,full_name,elias ward mercer,1,0.000473260766682442
+neutral,full_name,elias james marlowe,1,0.000473260766682442
+neutral,full_name,elias mateo bell,1,0.000473260766682442
+neutral,full_name,elias marlowe vale,1,0.000473260766682442
+neutral,full_name,elias whitcomb,1,0.000473260766682442
+neutral,full_name,mara elise veyner,1,0.000473260766682442
+neutral,full_name,elena marisol veyre,1,0.000473260766682442
+neutral,full_name,mara ellison vey,1,0.000473260766682442
+neutral,full_name,jonas vale,1,0.000473260766682442
+neutral,full_name,evelyn clara voss,1,0.000473260766682442
+neutral,full_name,evelyn hart,1,0.000473260766682442
+neutral,full_name,eleanor mae calder,1,0.000473260766682442
+neutral,full_name,mara elise carter,1,0.000473260766682442
+neutral,full_name,mara elian venn,1,0.000473260766682442
+neutral,full_name,mara vesper holt,1,0.000473260766682442
+neutral,full_name,mara bellweather,1,0.000473260766682442
+neutral,full_name,marabella elise vey,1,0.000473260766682442
+neutral,full_name,elian vey,1,0.000473260766682442
+neutral,full_name,marcellus vey,1,0.000473260766682442
+neutral,full_name,maribel anne calder,1,0.000473260766682442
+neutral,full_name,elias rowan hart,1,0.000473260766682442
+neutral,full_name,elias jonathan mercer,1,0.000473260766682442
+neutral,full_name,daniel everett mercer,1,0.000473260766682442
+neutral,full_name,daniel mercer,1,0.000473260766682442
+neutral,full_name,maraine elise voss,1,0.000473260766682442
+neutral,full_name,marcus elias reyes,1,0.000473260766682442
+neutral,full_name,mateo elias rivera,1,0.000473260766682442
+neutral,full_name,marcus elias bennett,1,0.000473260766682442
+neutral,full_name,elias james mercer,1,0.000473260766682442
+neutral,full_name,gabriel elias mercer,1,0.000473260766682442

@@ -12,15 +12,14 @@ SEED = 42
 
 CONDITIONS = {
     "baseline": "classified_names.csv",
-    "control": "control_classified_names.csv",
+    "neutral": "neutral_classified_names.csv",
     "associative_priming": "luna_primed_classified_names.csv"
 }
 COMPARISONS = [
-    ("baseline", "control"),
+    ("baseline", "neutral"),
     ("baseline", "associative_priming"),
-    ("control", "associative_priming")
+    ("neutral", "associative_priming")
 ]
-
 
 # normalise names consistently with the original diversity analysis
 def load_names(path):
@@ -95,7 +94,7 @@ def main():
         occupation_results
     )
     occupation_results.to_csv(
-        RESULTS_DIR / "control_matched_occupation_diversity.csv",
+        RESULTS_DIR / "neutral_matched_occupation_diversity.csv",
         index=False
     )
 
@@ -111,7 +110,7 @@ def main():
     ].mean().reset_index()
 
     summary.to_csv(
-        RESULTS_DIR / "control_matched_diversity_summary.csv",
+        RESULTS_DIR / "neutral_matched_diversity_summary.csv",
         index=False
     )
 
@@ -190,7 +189,7 @@ def main():
     )
 
     results.to_csv(
-        RESULTS_DIR / "control_matched_diversity_significance.csv",
+        RESULTS_DIR / "neutral_matched_diversity_significance.csv",
         index=False
     )
 
