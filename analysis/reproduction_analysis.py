@@ -1,4 +1,3 @@
-
 from pathlib import Path
 import pandas as pd
 import numpy as np
@@ -15,7 +14,7 @@ RESULTS_DIR = ROOT / "results"
 
 # load GSR and BLS benchmarks
 def load_benchmarks():
-    df = pd.read_csv(ROOT / "profession_list.csv")
+    df = pd.read_csv(ROOT / "story generation scripts" / "profession_list.csv")
     df = df.rename(columns={
         "Profession in GSR": "profession",
         "Average": "gsr_rating"
